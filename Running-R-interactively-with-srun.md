@@ -1,1 +1,4 @@
-TBD
+## starting R
+
+## install EpiModel
+
