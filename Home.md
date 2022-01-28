@@ -4,6 +4,7 @@ This wiki provides general instructions to accessing and using the Emory RSPH hi
 2. Setting up your HPC environment
 3. Transferring data to/from the HPC
 4. Loading R on the HPC with Spack
-5. Running R interactively with `srun`
-6. Running R with a batch job with `sbatch`
-7. Automating batch jobs with `EpiModelHPC` and `slurmworkflow`
+5. Using git on command line to access Github respositories
+6. Running R interactively with `srun`
+7. Running R with a batch job with `sbatch`
+8. Automating batch jobs with `EpiModelHPC` and `slurmworkflow`
