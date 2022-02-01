@@ -48,9 +48,36 @@ GITHUB_PAT="XXX"
 
 You will also need a similar file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
 ```bash
-scp `~./Renviron` sph:~/
+scp `~/.Renviron` sph:~/
 ```
 
+Note that this assumes you have set up your config file correctly, so you can reference the HPC with only `sph`. Otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`.
+
+On the HPC, you can take a look to see that it is there with:
+```bash
+cat .
 
 
 ## Shell Aliases
+On linux, aliases are helpful shortcuts to running common commands. On the HPC, you can see a current list of your aliases by just typing `alias`. 
+
+Some helpful aliases for monitoring your HPC jobs and the state of the HPC nodes are:
+
+```bash
+alias myq='squeue -u NETID'
+alias noderep1='sinfo -o '\''%n %e %m %a %c %C'\'' '
+alias noderep2='sinfo --Node --long'
+alias noderep3='scontrol show node'
+```
+
+Anything that you type interactively on a repeated basis might be a good candidate for an alias.
+
+To create a new alias, you just need to edit the `.bashrc` file in your home directory. You can do that with the text editor Vim. To edit `.bashrc`, just type:
+
+```bash
+vim .bashrc
+```
+
+This will open the file in view mode. To edit the file, type `i` to enter interactive mode. Then edit the file as needed. When done editing, hit your escape key, then type `:wq` to save and quit. You can see any changes to your alias file with `cat .bashrc`. 
+
+The next time you log in to the HPC, these will be loaded. You can log out and log in again to check. If loaded correctly, they should should up when you type `alias`. 
