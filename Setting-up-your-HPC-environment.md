@@ -55,8 +55,8 @@ Note that this assumes you have set up your config file correctly, so you can re
 
 On the HPC, you can take a look to see that it is there with:
 ```bash
-cat .
-
+cat .Renviron
+```
 
 ## Shell Aliases
 On linux, aliases are helpful shortcuts to running common commands. On the HPC, you can see a current list of your aliases by just typing `alias`. 
