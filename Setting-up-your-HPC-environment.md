@@ -37,17 +37,20 @@ Once complete, you can now connect to the HPC with only:
 ssh sph
 ```
 
-## Github PAT
+## Github Personal Access Token
+A personal access token (PAT) on Github is used to access private repositories, such as when you are trying to install a private R package using `install_github`. If you have not already created a PAT, do so following [these instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token). 
+
+On your local computer, this should be placed in your `~/.Renviron` file, which should look like this:
 
 ```bash
-touch ~/.Renviron
-vi ~/.Renviron
+GITHUB_PAT="XXX"
 ```
 
-add 
-
+You will also need a similar file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
 ```bash
-GITHUB_PAT="xxx"
+scp `~./Renviron` sph:~/
 ```
+
+
 
 ## Shell Aliases
