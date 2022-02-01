@@ -2,7 +2,7 @@ This wiki provides general instructions to accessing and using the Emory RSPH hi
 
 1. [Registering for and logging in to HPC](https://github.com/EpiModel/EmoryHPC/wiki/Registering-for-and-logging-in-to-HPC)
 2. [Setting up your HPC environment](https://github.com/EpiModel/EmoryHPC/wiki/Setting-up-your-HPC-environment)
-3. Transferring data to/from the HPC
+3. [Working with files on the HPC](https://github.com/EpiModel/EmoryHPC/wiki/Working-with-files-on-the-HPC)
 4. Using git on command line to access Github repositories
 5. Loading R on the HPC with Spack
 6. Running R interactively with `srun`
