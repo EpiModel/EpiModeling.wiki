@@ -23,7 +23,7 @@ cat .Renviron
 Similar to using SSH to log in the HPC without needing a password ([described here](https://github.com/EpiModel/EmoryHPC/wiki/Setting-up-your-HPC-environment#connecting-to-hpc-with-ssh)), you can also set up SSH access to Github from the HPC. For this, you will follow the similar steps as above: 
 1. Use `ssh-keygen` to generate a public/private keys in your `.ssh` folder on the HPC (whereas last time you created the ssh key on your local computer). Make sure you use follow the instructions [here](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to specify your Github.com email address when creating a key. Do not worry about adding your key to the `ssh-agent` steps after generating a key; these are unnecessary. 
 2. Instead of using `ssh-copy-id`, manually copy the contents of your new public key, following [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) and it to your Github account.
-3. Test your connection, following [these instructions]. 
+3. Test your connection, following [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection). 
 
 If you want to skip this step, or it is not working, that is fine. It just means you will need to enter your Github.com password each time you interface with Github (e.g., cloning repositories).
 
