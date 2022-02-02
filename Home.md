@@ -6,5 +6,5 @@ This wiki provides general instructions to accessing and using the Emory RSPH hi
 4. [Using git on command line to access Github repositories](https://github.com/EpiModel/EmoryHPC/wiki/Using-git-on-command-line-to-access-Github-respositories)
 5. [Using R via Spack on the HPC](https://github.com/EpiModel/EmoryHPC/wiki/Using-R-via-Spack-on-the-HPC)
 6. [Running R interactively with `srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun)
-7. Running R with a batch job with `sbatch`
+7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
 8. Automating batch jobs with `EpiModelHPC` and `slurmworkflow`
