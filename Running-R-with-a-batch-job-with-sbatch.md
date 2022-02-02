@@ -4,11 +4,11 @@ In contrast to interactive jobs, batch jobs are set up ahead of time and run in 
 2. *A bash shell script that calls the R script.* This is a self-contained .sh script that contains any standard Slurm commands for the batch job, loads R for the job, and then runs the R script in layer 1.
 3. *An sbatch call.* This can either be entered interactively into the terminal or chained together with a series of `sbatch` calls into its own shell script that may be sourced.
 
-## Examples
+## Example 1
 
-This example is 
+An example is provided in the [sbatchExample directory](https://github.com/EpiModel/EmoryHPC/tree/main/sbatchExample) of this repository. In that case, the `sim.R` script is the R script, the `runSim.sh` is the second layer shell script, and the `main.sh` is top layer call to `sbatch` over several varying parameter inputs. This call to `sbatch` also demonstrates array jobs, which are used to create batches of simulations with the same input values (useful for replicating blocks of simulations many times), and also exporting of parameter values that then get pulled into the R script. 
 
-```R
-R
-```
+## Example 2
+
+Another example is provided in the [BigNets](https://github.com/EpiModel/BigNets) repository. This shows how you can create a [flexible second-layer shell script](https://github.com/EpiModel/BigNets/blob/main/sh/runR.sh) that can then call any number of R scripts as an argument at the end of the sbatch line in the [third-layer shell script](https://github.com/EpiModel/BigNets/blob/main/main.sh). 
 
