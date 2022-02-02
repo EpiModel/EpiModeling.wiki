@@ -34,11 +34,16 @@ The typical Github workflow will be to develop your code locally (on your own co
 To clone an existing repository (e.g., your project repository) means to download a current copy of it for the first time. Navigate over to your `projects` folder subdirectory (i.e., `/projects/epimodel/NETID/`) and then type:
 
 ```bash
-spack load gh
-gh repo clone EpiModel/REPO
+git clone git@github.com:EpiModel/REPO.git
 ```
 
 replacing `REPO` with the name of your repository. This will create a new folder in your folder that will mirror what is on Github.
+
+In the case you do not have SSH set up between the HPC and Github, you will need to clone with HTTPS, like so:
+
+```bash
+git clone https://github.com/EpiModel/REPO.git
+```
 
 ### Pulling
 To pull an existing repository means to update the already downloaded copy of a repository you have already cloned. Navigate over to the repository directory (i.e., `/projects/epimodel/NETID/REPO`) and then type:
