@@ -34,7 +34,8 @@ The typical Github workflow will be to develop your code locally (on your own co
 To clone an existing repository (e.g., your project repository) means to download a current copy of it for the first time. Navigate over to your `projects` folder subdirectory (i.e., `/projects/epimodel/NETID/`) and then type:
 
 ```bash
-git clone git@github.com:EpiModel/REPO.git
+spack load gh
+gh repo clone EpiModel/REPO
 ```
 
 replacing `REPO` with the name of your repository. This will create a new folder in your folder that will mirror what is on Github.
