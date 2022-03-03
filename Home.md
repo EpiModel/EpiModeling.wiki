@@ -8,3 +8,4 @@ This wiki provides general instructions to accessing and using the Emory RSPH hi
 6. [Running R interactively with `srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun)
 7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
 8. Automating batch jobs with `EpiModelHPC` and `slurmworkflow`
+9. [Copying a private branch to a public repository](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
