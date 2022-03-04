@@ -4,7 +4,7 @@ If you want to make a private branch in EpiModel/EpiModelHIV-p public---for inst
 
 1. Create a new public repository in GitHub. For the purposes of the example, assume the new public repository is at EpiModel/my-public-repo.
 
-2. Clone your private branch, called `my-private-branch` into a new directory on your local machine, and then move into that directory:
+2. Clone your private branch, we'll call it `my-private-branch`, into a new directory on your local machine. Then, move into that directory:
 
 ```
 git clone --branch my-private-branch --single-branch git@github.com:EpiModel/EpiModelHIV-p.git new-local-dir && cd new-local-dir
@@ -18,7 +18,7 @@ The `--single-branch` flag tells git to download the code on your branch and the
 git remote set-url origin git@github.com:EpiModel/my-public-repo.git
 ```
 
-4. Create a new branch called main.
+4. Create a new branch called `main`.
 
 ```
 git branch -M main
@@ -30,7 +30,7 @@ git branch -M main
 git checkout my-private-branch
 ```
 
-6. Push `my-private-branch` to the `main` branch on the remote repository. At this point, the code and git history should appear in the main branch of the remote public repo on Github.
+6. Push `my-private-branch` to the `main` branch on the remote repository. After running this line, the code and git history should appear in the main branch of the your public repo on Github.
 
 ```
 git push -u origin my-private-branch:main
@@ -43,4 +43,4 @@ git config remote.origin.fetch +refs/heads/main:refs/remotes/origin/main
 git config branch.main.merge refs/heads/main
 ```
 
-After completing these steps, you should now be able to work on the new public repo just as you would any other (if you want to).
+After completing these steps, you should now be able to continue developing on the new public repo just as you would any other (if you want to).
