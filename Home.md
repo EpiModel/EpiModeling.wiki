@@ -1,4 +1,6 @@
-This wiki provides general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. The EpiModel Research Lab has dedicated access for 10 32-core nodes, and with lower-priority access to approximately 60 other 32-core nodes. Follow these steps to get started. 
+### The Emory RSPH HPC
+
+The wiki pages provide general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. The EpiModel Research Lab has dedicated access for 10 32-core nodes, and with lower-priority access to approximately 60 other 32-core nodes. Follow these steps to get started. 
 
 1. [Registering for and logging in to HPC](https://github.com/EpiModel/EmoryHPC/wiki/Registering-for-and-logging-in-to-HPC)
 2. [Setting up your HPC environment](https://github.com/EpiModel/EmoryHPC/wiki/Setting-up-your-HPC-environment)
@@ -8,4 +10,7 @@ This wiki provides general instructions to accessing and using the Emory RSPH hi
 6. [Running R interactively with `srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun)
 7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
 8. Automating batch jobs with `EpiModelHPC` and `slurmworkflow`
-9. [Copying a private branch to a public repository](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
+
+### Other Topics
+
+1. [Copying a private branch to a public repository](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
