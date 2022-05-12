@@ -13,11 +13,9 @@ This such a commonly run line, I suggest making an alias for it.
 alias lspack='. /projects/epimodel/spack/share/spack/setup-env.sh'
 ```
 
-After Spack loads, run the following three lines, one at a time. This will set up the GCC compiler that is used to build R. 
+After Spack loads the first time, copy over a compiler file you will need to load R. This will copy a `.yaml` file over to a subdirectory in your home directory. 
 ```bash
-spack compiler find
-spack load gcc@11.2.0
-spack compiler find
+cp /projects/epimodel/shared/compilers.yaml ~/.spack/linux/
 ```
 
 Once complete, you can see all of the versions of R available through Spack.
