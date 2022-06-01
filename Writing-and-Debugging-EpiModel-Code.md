@@ -21,4 +21,42 @@ In our typical approach, we have our EpiModel extension software repository (Epi
 The benefits of the shorter-term approach is that it is much quicker and flexible, if you are making lots of minor edits or updates and want to test them interactively. But the downsides are that the version of the R package loaded with `pkg_load` will not carry over if you restart R, or if you switch computers (e.g., from your local computer to the HPC). For that, you will need to use the longer-term approach, which ensures that the specific version of the software gets stored in a way that is accessible to you on other computers or in the future. 
 
 ### Writing Code in Debug/Browser Mode in R
+It is helpful to walk through this approach to writing code with a specific example. Let's say we are working on a EpiModelCOVID project and we want to update the disease progression module, which is currently within a function called `progress_covid`. Here is a listing of our control settings that show all the modules and associated functions:
 
+```r
+pkgload::load_all("~/git/EpiModelCOVID")
+control <- control.net(nsteps = 100,
+                       nsims = 1,
+                       ncores = 1,
+                       initialize.FUN = init_covid_corporate,
+                       aging.FUN = aging_covid,
+                       departures.FUN = deaths_covid_corporate,
+                       arrivals.FUN = arrival_covid_corporate,
+                       resim_nets.FUN = resim_nets_covid_corporate,
+                       infection.FUN = infect_covid_corporate,
+                       recovery.FUN = progress_covid,
+                       dx.FUN = dx_covid,
+                       vax.FUN = vax_covid,
+                       prevalence.FUN = prevalence_covid_corporate,
+                       module.order = c("aging.FUN",
+                                        "departures.FUN",
+                                        "arrivals.FUN",
+                                        "resim_nets.FUN",
+                                        "infection.FUN",
+                                        "recovery.FUN",
+                                        "dx.FUN",
+                                        "vax.FUN",
+                                        "prevalence.FUN"),
+                       resimulate.network = TRUE,
+                       tergmLite = TRUE)
+sim <- netsim(est, param, init, control)
+```
+
+Here you can see my local location of the `EpiModelCOVID` package, referenced in that `load_all` function call. We will use a locally loaded version of the package using `load_all` because it will be updated a bit in our coding. To start, we run this model as is, and it runs without error out to 100 time steps, as requested and expected.
+
+Next, to "see inside" the progression module, we can "debug" that specific function. Before running `netsim` again, we run:
+
+```r
+debug(progress_covid)
+sim <- netsim(est, param, init, control)
+```
