@@ -12,7 +12,7 @@ The wiki pages provide general instructions to accessing and using the Emory RSP
 
 ### Coding Tips 
 
-1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EmoryHPC/wiki/XXX)
+1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code)
 
 ### Working with Github
 
