@@ -54,9 +54,43 @@ sim <- netsim(est, param, init, control)
 
 Here you can see my local location of the `EpiModelCOVID` package, referenced in that `load_all` function call. We will use a locally loaded version of the package using `load_all` because it will be updated a bit in our coding. To start, we run this model as is, and it runs without error out to 100 time steps, as requested and expected.
 
+#### The debug function
+
 Next, to "see inside" the progression module, we can "debug" that specific function. Before running `netsim` again, we run:
 
 ```r
 debug(progress_covid)
 sim <- netsim(est, param, init, control)
 ```
+
+And now, when the model gets to the progression module, we enter into debug mode. The script for the function pops up:
+
+<img width="437" alt="Screen Shot 2022-06-01 at 3 39 59 PM" src="https://user-images.githubusercontent.com/2521570/171488098-74378b41-f37c-4df3-9bd3-3655ba1f3424.png">
+
+And in the console, we have some navigation controls for debug mode:
+
+<img width="699" alt="Screen Shot 2022-06-01 at 3 40 12 PM" src="https://user-images.githubusercontent.com/2521570/171488327-b924ff21-8592-4ab3-adf5-911972885309.png">
+
+By clicking the `Next` button, we can progress down through the code, line by line, to see how it is being evaluated. 
+
+<img width="337" alt="Screen Shot 2022-06-01 at 3 43 54 PM" src="https://user-images.githubusercontent.com/2521570/171488743-9be5a4d5-78e2-4664-b60e-75dfdb4f6dbc.png">
+
+And notice that as this is happening, the data is defined in the Environment window:
+
+<img width="776" alt="Screen Shot 2022-06-01 at 3 44 02 PM" src="https://user-images.githubusercontent.com/2521570/171488824-eaafe1df-2911-45a7-a0f2-d7139d68d0b1.png">
+
+And you can also examine specific objects in the console too, for example by printing out a vector.
+
+<img width="996" alt="Screen Shot 2022-06-01 at 3 44 13 PM" src="https://user-images.githubusercontent.com/2521570/171488890-af317f4a-6f37-4450-8f23-5cd8ab9ccc99.png">
+
+You can now edit the code in place in the function script window. 
+
+<img width="409" alt="Screen Shot 2022-06-01 at 3 47 43 PM" src="https://user-images.githubusercontent.com/2521570/171489263-14a18fbc-79db-4327-9e74-75ee49f3ba7a.png">
+
+And then continue running the function. Note, when the lines change, the Next function may not continue to work, but you can still execute each subsequent line in the function with Cmd+enter (Mac) or Control+enter (Windows).
+
+When you are ready to exit this view into the function, click the Stop button on the debug mode browser. You can manually stop the debugging of any function with `undebug(function_name)`. 
+
+If you run the model again, it will put you back into debugging that older version of the function. If you want to run the code you have updated, `load_all` the package, run the control settings, then `netsim`. 
+
+#### The browser Function
