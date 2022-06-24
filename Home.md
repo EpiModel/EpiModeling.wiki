@@ -13,6 +13,7 @@ The wiki pages provide general instructions to accessing and using the Emory RSP
 ### Coding Tips 
 
 1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code)
+2. [Running network models with checkpoints](https://github.com/EpiModel/EpiModeling/wiki/Running-network-models-with-checkpoints)
 
 ### Working with Github
 
