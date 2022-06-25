@@ -53,4 +53,4 @@ This example was cobbled together based on tidbits from some of the following re
 
 - [freeCodeCamp - Git Clone Branch – How to Clone a Specific Branch](https://www.freecodecamp.org/news/git-clone-branch-how-to-clone-a-specific-branch/)
 
-- [Stack Overflow - Copy a single branch and its history to a new repository](https://stackoverflow.com/questions/51727047/copy-a-single-branch-and-its-history-to-a-new-repository)](https://stackoverflow.com/questions/51727047/copy-a-single-branch-and-its-history-to-a-new-repository)
+- [Stack Overflow - Copy a single branch and its history to a new repository](https://stackoverflow.com/questions/51727047/copy-a-single-branch-and-its-history-to-a-new-repository)
