@@ -2,7 +2,7 @@
 
 If you want to make a private branch in EpiModel/EpiModelHIV-p public---for instance, because you've published a paper relying on the code---the following steps should allow you to do so while retaining the full commit history linked to your specific branch.
 
-1. Create a new public repository in GitHub. For the purposes of the example, assume the new public repository is at EpiModel/my-public-repo.
+1. Create a new public repository in GitHub. For the purposes of the example, assume the new public repository is at `EpiModel/my-public-repo`.
 
 2. Clone your private branch, we'll call it `my-private-branch`, into a new directory on your local machine. Then, move into that directory:
 
@@ -44,3 +44,11 @@ git config branch.main.merge refs/heads/main
 ```
 
 After completing these steps, you should now be able to continue developing on the new public repo just as you would any other (if you want to).
+
+## Other Resources
+
+This example was cobbled together based on tidbits from some of the following resources, along with a fair bit of trial and error:
+
+- [Stack Overflow - Cloning a single branch from a git repo](https://stackoverflow.com/questions/61128612/cloning-a-single-branch-from-a-git-repo)
+
+- [freeCodeCamp - Git Clone Branch – How to Clone a Specific Branch](https://www.freecodecamp.org/news/git-clone-branch-how-to-clone-a-specific-branch/)
