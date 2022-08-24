@@ -9,7 +9,7 @@ GITHUB_PAT="XXX"
 
 You will also need a similar file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
 ```bash
-scp `~/.Renviron` sph:~/
+scp ~/.Renviron sph:~/
 ```
 
 Note that this assumes you have set up your config file correctly, so you can reference the HPC with only `sph`. Otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`.
