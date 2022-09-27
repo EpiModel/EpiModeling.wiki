@@ -1,5 +1,7 @@
 ## Connecting to HPC with SSH
-You can use SSH keys to connect to the Emory HPC without the need to enter your password every time you connect. The steps here are first to generate a public/private ssh key pair and second to copy the key to the HPC system. We recommend following the steps [here](https://www.ssh.com/academy/ssh/keygen). 
+You can use SSH keys to connect to the Emory HPC without the need to enter your password every time you connect. The steps here are first to generate a public/private ssh key pair and second to copy the key to the HPC system. There are two general approaches, the latter of which seems to work for Windows users better.
+
+### Approach 1 with ssh-copy-id (Mac/Linux)
 
 `ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
 
@@ -14,6 +16,31 @@ For the second step, you would copy that key over to the Emory HPC with
 ```bash
 ssh-copy-id -i ~/.ssh/emory-hpc-key NETID@clogin01.sph.emory.edu
 ```
+
+### Approach 2 with manual copying (Windows)
+
+`ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
+
+```bash
+ssh-keygen -f emory-hpc-key
+```
+
+Skip the passphrase by pressing enter. You will be prompted to enter a location for the key to be saved. Direct this to your `.ssh` folder on your computer. A typical location for Windows is: `C:\Users\user\.ssh\`, where `user` is your unique user name on your computer. After running the above, there should be two new files in that directory: `emory-hpc-key` and `emory-hpc-key.pub`.
+
+Once your key is saved, you need to copy the public key to the HPC using this command on your local terminal window (this will require you to enter your HPC password): 
+
+```
+scp C:\Users\user\.ssh\emory-hpc-key.pub NETID@clogin01.sph.emory.edu:.
+```
+
+Finally, log in the HPC as before. In that HPC terminal, you will need to run two additinal commands:
+
+```bash
+cat id_rsa.pub >> .ssh/authorized_keys
+chmod 0600 .ssh/authorized_keys
+```
+
+Exit the HPC and try logging in again to see that it worked.
 
 
 ## Setting up a SSH config File (Optional)
