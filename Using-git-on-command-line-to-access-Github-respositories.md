@@ -1,18 +1,37 @@
 ## Github Personal Access Token
-A personal access token (PAT) on Github is used to access private repositories, such as when you are trying to install a private R package using `install_github`. If you have not already created a PAT, do so following [these instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token). 
+A personal access token (PAT) on Github is used to access private repositories, such as when you are trying to install a private R package using `install_github`. 
 
-On your local computer, this should be placed in your `~/.Renviron` file, which should look like this:
+### Creating a PAT on Your Local Computer
+If you have not already created a PAT, follow these instructions. If you have, skip to the next section. 
 
-```bash
-GITHUB_PAT="XXX"
+You can use the `usethis` package to create a new PAT for use in R, like this:
+```r
+usethis::create_github_token()
 ```
 
-You will also need a similar file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
+Copy the PAT, and then put it in your `.Renviron` file as a system variable called `GITHUB_PAT`. You can open your `.Renviron` like this:
+```r
+usethis::edit_r_environ()
+```
+
+Your `.Renviron` file should contain a line like this, but with your own unique PAT on the right-hand side.
+```r
+GITHUB_PAT=XXXXXX
+```
+
+Save your `.Renviron` file. Note where it is saved locally. 
+
+Note that there are other potentially more sophisticated and secure ways to manage your Github PAT, as detailed in the [usethis vignette](https://usethis.r-lib.org/articles/articles/git-credentials.html).
+
+
+### Copying your PAT to the HPC
+You will also need the same `.Renviron` file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
+
 ```bash
 scp ~/.Renviron sph:~/
 ```
 
-Note that this assumes you have set up your config file correctly, so you can reference the HPC with only `sph`. Otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`.
+Note that this assumes: 1) the `.Renvion` is your home directory on a linux-like computer (there may be a different location for `.Renviron` on Windows); and 2) you have set up your config file correctly, so you can reference the HPC with only `sph` (Otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`)
 
 On the HPC, you can take a look to see that it is there with:
 ```bash
