@@ -51,4 +51,4 @@ And then within R:
 install.packages("EpiModel")
 ```
 
-With that you can run other code you have been running locally on the HPC, but use the full 32 cores and ~190GB of memory on a node. Enjoy! Note also a good place to get started with a project here after you cloned your project repository, if you are using the `renv` R package manager, is to get that environment set up with `renv::restore()` on the HPC to install all the specific packages you need.
+With that you can run other code you have been running locally on the HPC, but use the full 32 cores and ~190GB of memory on a node. Enjoy! Note also a good place to get started with a project here after you cloned your project repository, if you are using the `renv` R package manager, is to get that environment set up with `renv::init()` on the HPC to install all the specific packages you need (you may need to manually install `renv` inself first with `install.packages("renv")`.
