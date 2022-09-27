@@ -23,7 +23,6 @@ Save your `.Renviron` file. Note where it is saved locally.
 
 Note that there are other potentially more sophisticated and secure ways to manage your Github PAT, as detailed in the [usethis vignette](https://usethis.r-lib.org/articles/articles/git-credentials.html).
 
-
 ### Copying your PAT to the HPC
 You will also need the same `.Renviron` file on the HPC. If the `.Renviron` file locally only contains you PAT, you can just copy it over using the secure copy function `scp`. Run this line in the terminal on your local computer:
 
@@ -31,7 +30,7 @@ You will also need the same `.Renviron` file on the HPC. If the `.Renviron` file
 scp ~/.Renviron sph:~/
 ```
 
-Note that this assumes: 1) the `.Renvion` is your home directory on a linux-like computer (there may be a different location for `.Renviron` on Windows); and 2) you have set up your config file correctly, so you can reference the HPC with only `sph` (Otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`)
+Note that this assumes: 1) the `.Renvion` is your home directory on a linux-like computer (there may be a different location for `.Renviron` on Windows); and 2) you have set up your config file correctly, so you can reference the HPC with only `sph` (otherwise you will need to run `NETID@clogin01.sph.emory.edu:~/` instead of `sph`)
 
 On the HPC, you can take a look to see that it is there with:
 ```bash
