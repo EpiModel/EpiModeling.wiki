@@ -23,7 +23,7 @@ Once complete, you can see all of the versions of R available through Spack.
 spack find r
 ```
 
-Pick the version that matches what you have on your local computer. If that version is not available, let Sam know and he will build it for you on the HPC.
+Pick the version that matches what you have on your local computer. If that version is not available, let Sam know and he will build it for you on the HPC (if available). Generally , it is fine to use a different minor version of R, but not fine to use a different major version of R, where the versioning is in this format: `4.major.minor`.
 
 To load a specific version of R, you then use:
 ```bash
@@ -70,8 +70,29 @@ alias R='R --no-save --no-restore'
 ```
 
 ## Loading R Every Time
-Every time you use R (not on the login nodes!), you will first need to load Spack and then load the version of R you want to use. Assuming you created the Spack alias above, that is as simple as:
+Every time you use R (not on the login nodes!), you will first need to load Spack and then load the version of R you want to use. You can find the available versions of R via Spack that we have already built with:
+```bash
+lspack; spack find r
+```
+
+Using Git/Github directly on the command line after loading the R module above can occasionally create problems. Therefore, we recommend that you also load the Spack version of git at the same time you load the Spack version of R.
 
 ```bash
-lspack; spack load r@4.1.2
+lspack
+spack load git@2.35.1
+spack load r@4.1.2 # substitute R version as needed
 ```
+
+Also, it is helpful to load R but avoid auto-saving and restoring global data each time you start/quit R. You can do that with:
+
+```bash
+R --no-save --no-restore
+```
+
+Putting it all together, try creating new aliases that automates this sequence:
+
+```bash
+alias lR='lspack; spack load git@2.35.1; spack load r@4.1.2; R --no-save --no-restore'
+```
+
+This will load Spack, load Git, load R, and start R all by typing just `lR`.
