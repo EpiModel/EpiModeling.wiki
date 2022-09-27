@@ -11,10 +11,10 @@ To get access to the Emory HPC, you need to follow these steps:
 In Rstudio (or your other favorite terminal program like iTerm2 for Mac or PowerShell for Windows), start a new terminal window (Tools -> Terminal -> New Terminal Window). With the VPN running, type the following:
 
 ```bash
-ssh NETID@clogin01.sph.emory.edu
+ssh netid@clogin01.sph.emory.edu
 ```
 
-replacing `NETID` with your specific NETID. If successful, you should see something like this:
+replacing `netid` with your specific NETID. If successful, you should see something like this:
 
 ```bash
 Welcome to the
@@ -49,7 +49,7 @@ cd /projects/epimodel/
 Finally, make your own subdirectory with your NETID like this:
 
 ```bash
-mkdir NETID
+mkdir netid
 ```
 
-Change into that directory with `cd NETID` and back out to the group directory with `cd ..`. You can also return to your home directory with `cd` with no arguments after.
+Change into that directory with `cd netid` and back out to the group directory with `cd ..`. You can also return to your home directory with `cd` with no arguments after.
