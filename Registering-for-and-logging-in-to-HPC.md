@@ -14,7 +14,7 @@ In Rstudio (or your other favorite terminal program like iTerm2 for Mac or Power
 ssh netid@clogin01.sph.emory.edu
 ```
 
-replacing `netid` with your specific NETID. If successful, you should see something like this:
+replacing `netid` with your specific NETID. Note: your NETID is case sensitive, all lowercase; it must be typed as such. If successful, you should see something like this:
 
 ```bash
 Welcome to the
