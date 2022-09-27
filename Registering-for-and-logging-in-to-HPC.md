@@ -1,7 +1,7 @@
 ## Initial Access Requests
 To get access to the Emory HPC, you need to follow these steps:
 
-1. Email PI Sam (samuel.m.jenness@emory.edu) to request access to the HPC. Include your NETID in your request email. Sam will then send an request email to RSPH IT help (help@sph.emory.edu) to request access to the cluster, with specific assignment to the epimodel group there. This might take a day or two for IT to respond.
+1. Email PI Sam (samuel.m.jenness@emory.edu) to request access to the HPC. Include your NETID in your request email. Sam will then send an request email to RSPH IT help (help@sph.emory.edu) to request access to the cluster, with specific assignment to the `epimodel` group there. This might take a day or two for IT to respond.
 
 2. Once IT has granted access, you will receive a welcome email with initial instructions. It will include a link to [IT's HPC guide](https://github.com/RSPH-HPC/Documentation/raw/master/HPC%20Getting%20Started%20Guide.pdf). Feel free to read that, although it may be outdated and include information not immediately relevant to our EpiModel workflows.
 
