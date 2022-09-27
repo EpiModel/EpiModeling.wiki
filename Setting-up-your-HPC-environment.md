@@ -16,7 +16,9 @@ ssh-copy-id -i ~/.ssh/emory-hpc-key NETID@clogin01.sph.emory.edu
 ```
 
 
-## Setting up a SSH config File
+## Setting up a SSH config File (Optional)
+This is an optional but recommended step. It reduces the amount of typing/code needed to log in to the HPC and transfer files between computers.
+
 Using a `config` file with your ssh further automate the process for logging in to the system. On your local computer, navigate to the `~/.ssh` folder and see if you already have a file there named `config`. If not, create one and put this block in it. 
 
 ```bash
@@ -57,6 +59,8 @@ To create a new alias, you just need to edit the `.bashrc` file in your home dir
 vim .bashrc
 ```
 
-This will open the file in view mode. To edit the file, type `i` to enter interactive mode. Then edit the file as needed. When done editing, hit your escape key, then type `:wq` to save and quit. You can see any changes to your alias file with `cat .bashrc`. 
+This will open the file in view mode. To edit the file, type `i` to enter interactive mode. Use the cursor to edit the file at the bottom of the file (after any existing code you see in the file).
 
-The next time you log in to the HPC, these will be loaded. You can log out and log in again to check. If loaded correctly, they should should up when you type `alias`. 
+Continue editing the file as needed. When done editing, hit your escape key, then type `:wq` to save and quit. You can see any changes to your alias file with `cat .bashrc`. 
+
+The next time you log in to the HPC, these will be loaded. You can log out and log in again to check. If loaded correctly, they should should up when you type `alias` (this will show a listing of all the currently defined aliases).
