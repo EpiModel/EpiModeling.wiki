@@ -12,7 +12,9 @@ To get access to the Emory HPC, you need to follow these steps:
 
 In Rstudio (or your other favorite terminal program like iTerm2 for Mac or PowerShell for Windows), start a new terminal window (Tools -> Terminal -> New Terminal Window). We recommend that you have two terminal windows running in parallel, one on your local computer, and then another to connect to the HPC. In Rstudio, you can open multiple terminals, then toggle back and forth with them with the arrow keys just to the left of the Terminal drop-down menu.
 
-Then, type the following:
+<img width="340" alt="Screen Shot 2022-09-27 at 11 47 17 AM" src="https://user-images.githubusercontent.com/2521570/192573874-ac6b5e6a-2773-4429-a49d-b4017bc0b092.png">
+
+When ready, type the following in one of the open terminal windows:
 
 ```bash
 ssh netid@clogin01.sph.emory.edu
