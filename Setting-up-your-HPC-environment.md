@@ -27,7 +27,7 @@ First, remember to run `set DISPLAY=` on the terminal you will be using.
 ssh-keygen -f %homepath%/.ssh/emory-hpc-key
 ```
 
-Skip the passphrase by pressing enter. You will be prompted to enter a location for the key to be saved. Direct this to your `.ssh` folder on your computer. A typical location for Windows is: `%homepath%\.ssh\` (`%homepath%` gets translated by windows to your user's home directory). After running the above, there should be two new files in that directory: `emory-hpc-key` and `emory-hpc-key.pub`.
+Skip the passphrase by pressing enter. After running the above, there should be two new files in that directory: `%homepath%\.ssh\emory-hpc-key` and `%homepath%\.ssh\emory-hpc-key.pub`(`%homepath%` gets translated by windows to your user's home directory).
 
 Once your key is saved, you need to copy the public key to the HPC using this command on your local terminal window (this will require you to enter your HPC password): 
 
@@ -48,7 +48,8 @@ Exit the HPC and try logging in again to see that it worked.
 ## Setting up a SSH config File (Optional)
 This is an optional but recommended step. It reduces the amount of typing/code needed to log in to the HPC and transfer files between computers.
 
-Using a `config` file with your ssh further automate the process for logging in to the system. On your local computer, navigate to the `~/.ssh` folder and see if you already have a file there named `config`. If not, create one and put this block in it. 
+Using a `config` file with your ssh further automate the process for logging in to the system. On your local computer, navigate to the `%homepath%/.ssh` folder and see if you already have a file there named `config`. If not, create one and put this block in it. 
+The easiest way is to make the config file in Rstudio (File > New File > Text file) and save it to the "%homepath%/.ssh" folder.
 
 ```bash
 Host sph
