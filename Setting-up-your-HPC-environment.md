@@ -19,6 +19,8 @@ ssh-copy-id -i ~/.ssh/emory-hpc-key NETID@clogin01.sph.emory.edu
 
 ### Approach 2 with manual copying (Windows)
 
+First, remember to run `set DISPLAY=` on the terminal you will be using.
+
 `ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
 
 ```bash
