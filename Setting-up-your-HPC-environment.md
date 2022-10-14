@@ -22,15 +22,15 @@ ssh-copy-id -i ~/.ssh/emory-hpc-key NETID@clogin01.sph.emory.edu
 `ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
 
 ```bash
-ssh-keygen -f emory-hpc-key
+ssh-keygen -f %homepath%/.ssh/emory-hpc-key
 ```
 
-Skip the passphrase by pressing enter. You will be prompted to enter a location for the key to be saved. Direct this to your `.ssh` folder on your computer. A typical location for Windows is: `C:\Users\user\.ssh\`, where `user` is your unique user name on your computer. After running the above, there should be two new files in that directory: `emory-hpc-key` and `emory-hpc-key.pub`.
+Skip the passphrase by pressing enter. You will be prompted to enter a location for the key to be saved. Direct this to your `.ssh` folder on your computer. A typical location for Windows is: `%homepath%\.ssh\` (`%homepath%` gets translated by windows to your user's home directory). After running the above, there should be two new files in that directory: `emory-hpc-key` and `emory-hpc-key.pub`.
 
 Once your key is saved, you need to copy the public key to the HPC using this command on your local terminal window (this will require you to enter your HPC password): 
 
 ```
-scp C:\Users\user\.ssh\emory-hpc-key.pub NETID@clogin01.sph.emory.edu:.
+scp %homepath%\.ssh\emory-hpc-key.pub NETID@clogin01.sph.emory.edu:.
 ```
 
 Finally, log in the HPC as before. In that HPC terminal, you will need to run two additinal commands:
