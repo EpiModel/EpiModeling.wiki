@@ -7,3 +7,12 @@ install.packages("ergm", type = "source")
 ```
 
 If that installs without error, you should be good to go. 
+
+
+### SSH / SCP
+
+before running anything SSH related, be sure that the following line have been run in the terminal you are using:
+
+```sh
+set DISPLAY=
+```
