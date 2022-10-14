@@ -52,6 +52,7 @@ Using a `config` file with your ssh further automate the process for logging in 
 Host sph
     HostName clogin01.sph.emory.edu
     User NETID
+    IdentityFile ~/.ssh/emory-hpc-key
     ControlPath ~/.ssh/master-%r@%h:%p
     ControlMaster auto
     ControlPersist no
