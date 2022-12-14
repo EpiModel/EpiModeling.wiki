@@ -1,6 +1,6 @@
 ### The Emory RSPH HPC
 
-The wiki pages provide general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. The EpiModel Research Lab has dedicated access for 10 32-core nodes, and with lower-priority access to approximately 60 other 32-core nodes. Follow these steps to get started. 
+Below are general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. Follow these steps to get started. 
 
 1. [Registering for and logging in to HPC](https://github.com/EpiModel/EmoryHPC/wiki/Registering-for-and-logging-in-to-HPC)
 2. [Setting up your HPC environment](https://github.com/EpiModel/EmoryHPC/wiki/Setting-up-your-HPC-environment)
@@ -11,13 +11,16 @@ The wiki pages provide general instructions to accessing and using the Emory RSP
 7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
 
 ### Coding Tips 
+These are general coding tips and suggestions for work across our software packages and applied modeling projects. 
 
 1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code)
 2. [Running network models with checkpoints](https://github.com/EpiModel/EpiModeling/wiki/Running-network-models-with-checkpoints)
 3. [Assorted tips and tricks for Windows Users](https://github.com/EpiModel/EpiModeling/wiki/Assorted-Tips-and-Tricks-for-Windows-Users)
 4. [Access to the ARTnet Dataset](https://github.com/EpiModel/ARTnet#data-use-agreement)
+5. [Copying a private branch to a public repository on Github](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
 
-### Working with Github
+### Applied Modeling Workflow
+If you are starting a new applied modeling project (either with EpiModelHIV or EpiModelCOVID), we recommend you follow the general steps listed in the following two tutorials.
 
-1. [Copying a private branch to a public repository](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
-
+* [Getting Started with EpiModelHIV]()
+* [Getting Started with EpiModelCOVID]()
