@@ -15,4 +15,41 @@ Your first step in creating new applied HIV modeling project will be to create a
     * Your version of R does not match the major version of R defined by `renv`; in general, make sure your version of R matches what you see [here](https://github.com/EpiModel/EpiModelHIV-Template/blob/main/renv.lock#L1-L10). 
     * You do not have the necessary compilation tools installed. For example, for Windows it is necessary to install the correct version of Rtools that corresponds to your version of R (see details [here](https://github.com/EpiModel/EpiModeling/wiki/Assorted-Tips-and-Tricks-for-Windows-Users#rtools-and-r-package-compilation)). For Macs, you need to install Xcode and GNU Fortran as detailed [here](https://mac.r-project.org/tools/).
     * You do not yet have access to the ARTnetData package; if this is the case you will likely see an error messsage about ARTnet or ARTnetData, with a general message `The requested URL returned error: 401`. This means you have not yet followed the instructions [here](https://github.com/EpiModel/ARTnet#data-use-agreement); do that before proceeding. 
-    * With those two issues resolved, try rerunning `renv::init()`. Once all of the packages are installed correctly, restart Rstudio (Session menu --> Restart R). `renv` should provide a message that all the packages are in sync with the `renv.lock` file.
+    * With those two issues resolved, try rerunning `renv::init()`. Once all of the packages are installed correctly, restart Rstudio (Session menu --> Restart R). `renv` should provide a message that `The project is already synchronized with the lockfile`.
+
+5. Test out running EpiModelHIV by running R scripts 01, 02, 03, and 04a in the R folder of your project repo. This will estimate the network models (`netest`), diagnose them (`netdx`), and then run a basic HIV transmission model (`netsim`). Note at the bottom of the 04a file, it provides an example of how to run EpiModelHIV in debug/browser mode; don't run that step quite yet.
+
+Congrats, your project repository is now set up! Keep your Rstudio window with the project repo open for now.
+
+### Software Repository
+Here we will clone the EpiModelHIV-p repository needed to test and edit your model. 
+
+1. Clone EpiModelHIV-p. Go to the software repository [here](https://github.com/EpiModel/EpiModelHIV-p), click Code and Open with Github Desktop. Save this in a similar location but a different subfolder than your project repo (e.g., all your github repositories might go in a home directory called `git`). 
+2. Find this cloned repository locally, and open the `.Rproj` file to open up the new EpiModelHIV project. Now you should have two parallel Rstudio windows, one with EpiModelHIV and one with your project repo. This is how you should plan to work on your code, with these two projects open in parallel. 
+3. We won't use `renv` in your software repo (only in your project repo). The default libraries for running EpiModelHIV in its own project will follow your system libraries as defined in `.libPaths()`. To make sure you have all the latest R packages needed to EpiModelHIV outside of `renv`, we recommend you use the `pak` package to quickly set this up. First `install.packages("pak")` and then call `pak::pak()` inside your software repo console. This will ask you to install all the necessary versions of the packages.
+4. Continue your testing, by going back to the 04a file in your project repo and run the [lines at the bottom](https://github.com/EpiModel/test7890/blob/main/R/04a-test_netsim.R#L76-L90) that load the local version of EpiModelHIV (where you just cloned it) and run the model in debug/browser mode. This uses the `pkgload::load_all` function to "soft load" EpiModelHIV where you have it install locally; note you will need to update the file path in that line. Further details about working with R in debug mode are provided [here](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code). This approach will be the general way to internally develop and test your model: working with the scripts in your project repo and the software functions in the software repo, side by side. 
+
+Ok, your software repository is now all set up!
+
+### Creating a New Branch
+Before you make any edits to EpiModelHIV, you will need to make a new branch. A branch is a version of the software that will be unique to your project. There are several ways to do this, but it is easiest with Github Desktop.
+
+1. In Github Desktop, in the middle dropdown menu you will see a listing of the current branches. Click "New Branch", and then create one with the same title as your repo (e.g., if you named your project repo `SexualDistancing`, then name your new branch `SexualDistancing`); this name matching is not required but it's a helpful naming convention to keep your project and EpiModelHIV branch straight. 
+2. Push this new branch up to Github by clicking the publish. Note your branch will not include any additional changes from the main branch at this point. 
+3. Go back over to your project repo in Rstudio and link your `renv.lock` file with your new branch of EpiModelHIV. You can do this with: `remotes::install_github("EpiModel/EpiModelHIV-p@BranchName", force = TRUE)`, where `BranchName` is your actual branch name.
+4. Save this updated version of EpiModelHIV in `renv` with `renv::snapshot`. This will ask you whether you want to update EpiModelHIV, with a message like this:
+
+```r
+# GitHub =============================
+- EpiModelHIV   [ref: main -> BranchName]
+```
+Note, you can feel free to update the other packages `renv` may ask you to update as well. No harm in using all the latest package versions. 
+
+Now you have your project and software repos set up, have them linked together locally with `pkgload` and remotely through `renv`. 
+
+### Software Development Exercise
+
+
+
+### Ongoing Development Tasks
+
