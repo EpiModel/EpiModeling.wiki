@@ -22,5 +22,5 @@ These are general coding tips and suggestions for work across our software packa
 ### Applied Modeling Workflow
 If you are starting a new applied modeling project (either with EpiModelHIV or EpiModelCOVID), we recommend you follow the general steps listed in the following two tutorials.
 
-* [Getting Started with EpiModelHIV]()
+* [Getting Started with EpiModelHIV](https://github.com/EpiModel/EpiModeling/wiki/Getting-Started-with-EpiModelHIV)
 * [Getting Started with EpiModelCOVID]()
