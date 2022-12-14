@@ -78,4 +78,15 @@ With your first commit to your branch, let's open a pull request to make sure th
 6. You can run both of these tests locally, which is usually easier to see where the errors are coming from. R CMD Check is equivalent to: `devtools::check()` and lintr is equivalent to `lintr::lint_package()`. Note that you will want to run these in your *software repo* not your project repo.
 
 ### Ongoing Development Tasks
+As you are developing your EpiModelHIV code, it is always a good idea to check the status of your model relative to the main branch. On a periodic basis (perhaps every one or two weeks), we recommend following these three steps.
+
+1. Updating from main: On your pull request, if there are any differences between your branch and upstream changes in the main branch (i.e., changes to the main branch that occurred after you created your branch), you should see an "Update from main" branch at the bottom. You may click that to automatically update those upstream changes; note the directionality of the changes here, you are taking the changes from main and pulling them into your branch (not vice versa!). There are other ways to do this updating. For example, in the Branch menu of Github Desktop, you can click "Update from main". Either way, this will create a new "merge commit" where the two branches are brought in alignment. In some cases, you may see "Merge Conflicts", which are cases where edits to some lines in your branch conflict with edits to the same lines in the main branch. That's ok, it just means these conflicts need to be manually resolved. You can feel free to resolve these yourself, or ask for help in doing so if you get stuck.
+2. Redocument the package. Any time you make changes to the Roxygen-based documentation in the package (e.g., adding new parameter documentation) make sure that you redocument the package by rebuilding the documentation. In Rstudio, in your software repo, run Build --> Document. If there are any changes to the documentation, you will see updated `.Rd` files to commit in Github Desktop.
+3. You should periodically check whether your branch of EpiModelHIV is passing the two standard tests (R CMD Check and lintr). You can see this easily on your PR, and then also re-run these tests locally if you see they are not passing. One common reason that R CMD Check may fail is if you have new parameters are defined in one of your modules, but not declared in `param_msm` (the parameterization function), or if you have these parameters declared in `param_msm` but no documentation added. With each new parameter you add, make sure you add it to `param_msm` with a default value, and then define it in the documentation. 
+
+### Testing/Validating Your Model Locally
+
+
+### Testing/Validating Your Model on the HPC
+
 
