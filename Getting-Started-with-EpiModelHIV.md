@@ -26,8 +26,8 @@ Here we will clone the EpiModelHIV-p repository needed to test and edit your mod
 
 1. Clone EpiModelHIV-p. Go to the software repository [here](https://github.com/EpiModel/EpiModelHIV-p), click Code and Open with Github Desktop. Save this in a similar location but a different subfolder than your project repo (e.g., all your github repositories might go in a home directory called `git`). 
 2. Find this cloned repository locally, and open the `.Rproj` file to open up the new EpiModelHIV project. Now you should have two parallel Rstudio windows, one with EpiModelHIV and one with your project repo. This is how you should plan to work on your code, with these two projects open in parallel. 
-3. We won't use `renv` in your software repo (only in your project repo). The default libraries for running EpiModelHIV in its own project will follow your system libraries as defined in `.libPaths()`. To make sure you have all the latest R packages needed to EpiModelHIV outside of `renv`, we recommend you use the `pak` package to quickly set this up. First `install.packages("pak")` and then call `pak::pak()` inside your software repo console. This will ask you to install all the necessary versions of the packages.
-4. Continue your testing, by going back to the 04a file in your project repo and run the [lines at the bottom](https://github.com/EpiModel/test7890/blob/main/R/04a-test_netsim.R#L76-L90) that load the local version of EpiModelHIV (where you just cloned it) and run the model in debug/browser mode. This uses the `pkgload::load_all` function to "soft load" EpiModelHIV where you have it install locally; note you will need to update the file path in that line. Further details about working with R in debug mode are provided [here](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code). This approach will be the general way to internally develop and test your model: working with the scripts in your project repo and the software functions in the software repo, side by side. 
+3. We won't use `renv` in your software repo (only in your project repo). The default libraries for running EpiModelHIV in its own project will follow your system libraries as defined in `.libPaths()`. To make sure you have all the latest R packages needed to EpiModelHIV outside of `renv`, we recommend you use the `pak` package to quickly set this up. First `install.packages("pak")` and then call `pak::pak()` inside your software repo console. This will ask you to install all the necessary versions of the packages. You can test this out by running (Build --> Install Packages).
+4. Continue your testing, by going back to the 04a file in your **project repo** and run the [lines at the bottom](https://github.com/EpiModel/test7890/blob/main/R/04a-test_netsim.R#L76-L90) that load the local version of EpiModelHIV (where you just cloned it) and run the model in debug/browser mode. This uses the `pkgload::load_all` function to "soft load" EpiModelHIV where you have it install locally; note you will need to update the file path in that line. Further details about working with R in debug mode are provided [here](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code). This approach will be the general way to internally develop and test your model: working with the scripts in your project repo and the software functions in the software repo, side by side. 
 
 Ok, your software repository is now all set up!
 
@@ -48,8 +48,24 @@ Note, you can feel free to update the other packages `renv` may ask you to updat
 Now you have your project and software repos set up, have them linked together locally with `pkgload` and remotely through `renv`. 
 
 ### Software Development Exercise
+In this exercise, you will add a small update to the aging module in EpiModelHIV, test it locally, and push it to Github. Each module does different processes in the broader HIV model, and the aging module unsurprisingly handles the aging process of nodes. In this exercise, we will add a new summary statistic that calculates the mean age of all nodes and stores it in the correct place. 
+
+1. Open the `R/mod.aging.R` file in your software repo. Note the existing structure of the function: getting current attributes and parameters from dat, processes related to aging, then setting the updated data back on dat. 
+2. Add a new summary stat line that calculates mean of the age vector with:
+
+```r
+dat <- set_epi(dat, "meanAge", at, mean(age))
+```
+3. Save the R file in your software repo.
+4. Go back to your project repo, and follow the general approach at the bottom of the 04a script: 
+
+    * Source in the updated version of EpiModelHIV locally with `pkgload`, which updates all of the functions in EpiModelHIV for your project.
+    * Rerun the control settings (the `control_msm` function), which pulls in the updated version of your functions for use in `netsim`.
+    * Run netsim
+    * Examine your new addition to EpiModelHIV: `plot(sim, y = "meanAge")`.
 
 
+### Pull Request on Github
 
 ### Ongoing Development Tasks
 
