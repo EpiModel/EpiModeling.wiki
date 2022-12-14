@@ -61,11 +61,21 @@ dat <- set_epi(dat, "meanAge", at, mean(age))
 
     * Source in the updated version of EpiModelHIV locally with `pkgload`, which updates all of the functions in EpiModelHIV for your project.
     * Rerun the control settings (the `control_msm` function), which pulls in the updated version of your functions for use in `netsim`.
-    * Run netsim
-    * Examine your new addition to EpiModelHIV: `plot(sim, y = "meanAge")`.
+    * Run netsim (don't run the `debug` and `undebug` lines this time)
+    * Examine your new addition to EpiModelHIV: `plot(sim, y = "meanAge")` and numerically with `as.data.frame(sim)$meanAge`. There will not be much change but some.
+5. Now, push your change to EpiModelHIV up to Github. Go to Github Desktop, under the EpiModelHIV repository, you will see the edited `mod.aging.R` file. Commit those changes by adding a commit message "Added meanAge summary stat", then click commit at bottom, and then push the changes up to Github (at top).
 
+Congrats, you have successfully run and edited EpiModelHIV. Now you can make edits that are relevant for your project, test them out, and push them up to Github. 
 
 ### Pull Request on Github
+With your first commit to your branch, let's open a pull request to make sure that your branch stays generally updated with main during your development cycle and is passing the necessary error and stylistic checks over time. 
+
+1. On Github, go to the software repository [here](https://github.com/EpiModel/EpiModelHIV-p). At the top, you should see a green button to open a pull request. Click it, and then create a descriptive title for your pull request. Good examples include a brief title and your name, like: Sexual Distancing Model (Sam's Aim 2).
+2. Assign yourself to this pull request (on the left) and add the label Applied Project. 
+3. Note that we will never click the "Merge Pull Request" button on the PR (it should actually be disabled for you). Instead, we keep this PR open as a running list of differences between the main branch and your branch. 
+4. You will notice that two automatic checks have started to run. These run every time a commit is made to your branch. One is R CMD Check, which is a general test of the overall EpiModelHIV package (these are the tests that must pass for an R package to be published on CRAN). The other is lintr, which is a stylistic code check; these are tests that check whether your code style is consistent with the team's. Consistent styling is easier to read and less prone to errors! 
+5. You can check these tests once they have completed by clicking on the details link. Note that for lintr, the test will show up as "Sucessful" even if there are violations, so it's a good idea to check this manually from time to time (click details, then the "Lint" line in the middle of the darker window).
+6. You can run both of these tests locally, which is usually easier to see where the errors are coming from. R CMD Check is equivalent to: `devtools::check()` and lintr is equivalent to `lintr::lint_package()`. Note that you will want to run these in your *software repo* not your project repo.
 
 ### Ongoing Development Tasks
 
