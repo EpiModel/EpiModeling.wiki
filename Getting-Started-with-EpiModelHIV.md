@@ -1,4 +1,4 @@
-This tutorial describes the general steps to getting started with new applied HIV modeling project. These are projects that use EpiModelHIV. 
+This tutorial describes the general steps to getting started with a new applied HIV modeling project that use EpiModelHIV. 
 
 ### Project Repository 
 Our modeling projects always involve two repositories: a *project repo* and a *software repo*. The software repository for all HIV modeling projects will be [EpiModelHIV-p](https://github.com/EpiModel/EpiModelHIV-p). This repo is organized with a main branch that contains all the current base model code, and many [other branches](https://github.com/EpiModel/EpiModelHIV-p/branches) that contain code for applied projects. Note that the `-p` in the project name refers to the fact that this is a private repository; we keep the repository private prior to publication of scientific products that use this software tool. Even though the repo name is `EpiModelHIV-p`, the name of the R package will be just `EpiModelHIV`. 
