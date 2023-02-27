@@ -14,4 +14,4 @@ An Applied Modeling Project usually implies the following elements:
 
 ## Interactions
 
-
+[[https://github.com/EpiModel/EpiModeling/blob/main/assets/Applied%20EM%20layout.png|alt=layout_img]]
