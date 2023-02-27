@@ -26,3 +26,4 @@ If you are starting a new applied modeling project (either with EpiModelHIV or E
 * [Getting Started with EpiModelCOVID]()
 
 * [Applied Modeling Project Structure](wiki/Applied-Modeling-Project-Structure)
+* [Applied Modeling Project Components Interactions](./Applied-Modeling-Project-Components-Interactions.md)
