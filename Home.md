@@ -1,6 +1,6 @@
 ### The Emory RSPH HPC
 
-Below are general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. Follow these steps to get started. 
+Below are general instructions to accessing and using the Emory RSPH high-performance computing (HPC) cluster. This cluster contains a computational platform for running our lab group's modeling simulations and analyses. Follow these steps to get started.
 
 1. [Registering for and logging in to HPC](https://github.com/EpiModel/EmoryHPC/wiki/Registering-for-and-logging-in-to-HPC)
 2. [Setting up your HPC environment](https://github.com/EpiModel/EmoryHPC/wiki/Setting-up-your-HPC-environment)
@@ -10,8 +10,8 @@ Below are general instructions to accessing and using the Emory RSPH high-perfor
 6. [Running R interactively with `srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun)
 7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
 
-### Coding Tips 
-These are general coding tips and suggestions for work across our software packages and applied modeling projects. 
+### Coding Tips
+These are general coding tips and suggestions for work across our software packages and applied modeling projects.
 
 1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code)
 2. [Running network models with checkpoints](https://github.com/EpiModel/EpiModeling/wiki/Running-network-models-with-checkpoints)
@@ -24,3 +24,5 @@ If you are starting a new applied modeling project (either with EpiModelHIV or E
 
 * [Getting Started with EpiModelHIV](https://github.com/EpiModel/EpiModeling/wiki/Getting-Started-with-EpiModelHIV)
 * [Getting Started with EpiModelCOVID]()
+
+* [Applied Modeling Project Structure](wiki/Applied-Modeling-Project-Structure)
