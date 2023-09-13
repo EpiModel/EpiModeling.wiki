@@ -44,6 +44,12 @@ chmod 0600 .ssh/authorized_keys
 
 Exit the HPC and try logging in again to see that it worked.
 
+```sh
+ssh <user>@clogin01.sph.emory.edu -i .ssh/emory-hpc-key
+```
+
+The `-i` argument to `ssh` specifies which rsa key to use
+
 
 ## Setting up a SSH config File (Optional)
 This is an optional but recommended step. It reduces the amount of typing/code needed to log in to the HPC and transfer files between computers.
