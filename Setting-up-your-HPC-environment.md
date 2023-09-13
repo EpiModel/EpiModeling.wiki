@@ -38,7 +38,7 @@ scp %homepath%\.ssh\emory-hpc-key.pub NETID@clogin01.sph.emory.edu:.
 Finally, log in the HPC as before. In that HPC terminal, you will need to run two additinal commands:
 
 ```bash
-cat id_rsa.pub >> .ssh/authorized_keys
+cat emory-hpc-key.pub >> .ssh/authorized_keys
 chmod 0600 .ssh/authorized_keys
 ```
 
