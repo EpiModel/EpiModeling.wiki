@@ -9,6 +9,7 @@ Below are general instructions to accessing and using the Emory RSPH high-perfor
 5. [Using R via Spack on the HPC](https://github.com/EpiModel/EmoryHPC/wiki/Using-R-via-Spack-on-the-HPC)
 6. [Running R interactively with `srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun)
 7. [Running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch)
+8. [Running R with `slurmworkflow`](https://epimodel.github.io/EpiModelHPC/articles/epimodelhiv-slurmworkflow.html)
 
 ### Coding Tips
 These are general coding tips and suggestions for work across our software packages and applied modeling projects.
