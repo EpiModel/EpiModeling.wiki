@@ -1,6 +1,6 @@
 ## Introduction
 
-In this tutorial we explore an easy way to debug / test an EpiModel module. We assume that the module does not crash but produces weird results that we want to inspect directly. If the module is crashing the model, use `options(error = recover)` to enter debug mode when the crash happens.
+In this tutorial we explore an easy way to diagnose an EpiModel module. We assume that the module does not crash but produces weird results that we want to inspect directly. If the module is crashing the model, use `options(error = recover)` to enter debug mode when the crash happens.
 
 For this tutorial, we will use an `EpiModelHIV` model and we will debug the `position` module.
 
