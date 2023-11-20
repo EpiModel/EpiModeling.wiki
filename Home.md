@@ -15,10 +15,11 @@ Below are general instructions to accessing and using the Emory RSPH high-perfor
 These are general coding tips and suggestions for work across our software packages and applied modeling projects.
 
 1. [Interactively writing and debugging EpiModel code](https://github.com/EpiModel/EpiModeling/wiki/Writing-and-Debugging-EpiModel-Code)
-2. [Running network models with checkpoints](https://github.com/EpiModel/EpiModeling/wiki/Running-network-models-with-checkpoints)
-3. [Assorted tips and tricks for Windows Users](https://github.com/EpiModel/EpiModeling/wiki/Assorted-Tips-and-Tricks-for-Windows-Users)
-4. [Access to the ARTnet Dataset](https://github.com/EpiModel/ARTnet#data-use-agreement)
-5. [Copying a private branch to a public repository on Github](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
+2. [Diagnostic of an EpiModel module](wiki/Diagnostic-of-an-EpiModel-Module)
+3. [Running network models with checkpoints](https://github.com/EpiModel/EpiModeling/wiki/Running-network-models-with-checkpoints)
+4. [Assorted tips and tricks for Windows Users](https://github.com/EpiModel/EpiModeling/wiki/Assorted-Tips-and-Tricks-for-Windows-Users)
+5. [Access to the ARTnet Dataset](https://github.com/EpiModel/ARTnet#data-use-agreement)
+6. [Copying a private branch to a public repository on Github](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
 
 ### Applied Modeling Workflow
 If you are starting a new applied modeling project (either with EpiModelHIV or EpiModelCOVID), we recommend you follow the general steps listed in the following two tutorials.
