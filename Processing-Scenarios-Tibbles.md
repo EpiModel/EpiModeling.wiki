@@ -143,7 +143,7 @@ The code is very similar to the previous one.
 - We use `starts_with("incid.")` to select all the columns whose name starts with `incid.`.
 
 ```r
-glimpse(d_sc_ly)
+glimpse(d_sc_cml)
 #>
 #> Rows: 24
 #> Columns: 6
