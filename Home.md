@@ -37,3 +37,4 @@ If you are starting a new applied modeling project (either with EpiModelHIV or E
 ## Admin Infos
 
 - [Misc](wiki/Miscellaneous-HPC-administration-infos)
+- [Spack Environments](wiki/Spack-Environments)
