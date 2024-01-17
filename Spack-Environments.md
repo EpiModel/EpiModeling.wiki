@@ -7,7 +7,7 @@ Considering a `loadR.sh` script like so:
 ```sh
 #!/bin/bash
 . /projects/epimodel/spack/share/spack/setup-env.sh
-spack load r@4.3
+spack load r@4.3.0
 spack load git@2.35.1
 ```
 
@@ -40,27 +40,30 @@ spack activate epimodel
 spack deactivate
 ```
 
-Within an environment, `spack add r@4.3.2` will *add* R version 4.3.2 to the environment. `spack install` then resolve the dependencies and install the missing modules. Installed modules are also available outside of the environment but the version (@x.x.x) needs to be specified.
+Within an environment, `spack add r@4.3` will *add* R version 4.3.x to the environment. `spack install` then resolve the dependencies and install the missing modules. Installed modules are also available outside of the environment but the version (@x.x.x) needs to be specified.
 
 ## Example
 
-Let's create an `epimodel` environment with `gcc@13.2.0`, `r@4.3.2`, `git@2.35.1` and a few R packages.
+Let's create an `epimodel` environment with `gcc@13`, `r@4.3`, `git@2.35` and a few R packages.
 
 ```sh
 spack env create epimodel
 spacke env activate epimodel
 
 # the compiler is added first, in case it needs to be compiled
-spack add gcc@13.2.0
+spack add gcc@13
 spack install
+spack load gcc
 spack compiler find
 
 # then the rest of the packages are installed
-spack add r@4.3.2%gcc@13.2.0 git@2.35.1%gcc%13.2.0 r-renv r-tidyverse r-ergm
+spack add r@4.3%gcc@13 git@2.35%gcc%13 r-renv r-tidyverse r-ergm
 spack install
 ```
 
 From there on, the packages can be loaded without mentioning the version as there will be only one available.
+
+In this example, we did not specify `r@4.3.2` or `gcc@13.2.0`. `spack` will use the latest version matching `r@4.3` and `gcc@13`. However, the `spack.lock` file will contain the exact version installed.
 
 Multiple environments, for different versions of R can be maintained on a single HPC. The user would only choose the right environment to activate for the project and the rest of the commands would be unchanged. Also, the admin could install update to some software without breaking the users projects (going from `r@4.2.0 -> r@4.2.3` for example).
 
