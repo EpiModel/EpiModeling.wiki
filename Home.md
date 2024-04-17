@@ -26,7 +26,7 @@ If you are starting a new applied modeling project (either with EpiModelHIV or E
 
 * [Getting Started with EpiModelHIV](https://github.com/EpiModel/EpiModeling/wiki/Getting-Started-with-EpiModelHIV)
 * [Getting Started with EpiModelCOVID]() - *coming soon*
-* [Adding Features to EpiModelHIV ‐ new parameter and attributes](wiki/Adding-features-to-EpiModelHIV-‐-new-parameter-and-attributes)
+* [EpiModelHIV ‐ New Parameters and Attributes](wiki/EpiModelHIV-‐-New-Parameters-and-Attributes)
 * [Programatically Defining Scenarios](wiki/Programatically-Defining-Scenarios)
 * [Processing Scenarios Tibbles](wiki/Processing-Scenarios-Tibbles)
 * [Making Formatted Tables](wiki/Making-Formatted-Tables)
