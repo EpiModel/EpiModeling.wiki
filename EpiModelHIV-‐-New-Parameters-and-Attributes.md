@@ -2,7 +2,7 @@ This page details the mandatory elements to take care of when modifying the
 behavior of `EpiModelHIV`. This would be true whether you modify an existing
 module to add some functionalities or create your own.
 
-## Adding new parameters
+## Adding New Parameters
 
 When adding new interventions or features to a model we often need to create
 new parameters to govern their behavior.
@@ -18,7 +18,11 @@ The value on the xlsx file should correspond to a "no intervention" scenario.
 This way when you run your model with the default parameters, your new
 intervention will not be turned on.
 
-## Adding new attrs
+### Updating your EpiModelHIV-p branch
+
+Once new parameters are added to the xlsx file, you should copy it in the "inst/" folder of your EpiModelHIV-p repo and push to GitHub. This way the automated testing will could validate the default behavior of your model.
+
+## Adding New Attributes
 
 Similar to parameters, sometimes you will need to create new node attributes to
 keep track of the effects of your intervention.
@@ -27,7 +31,7 @@ These new attributes need to be initialized for every node on the model.
 `EpiModelHIV` now offers a unique initialization mechanism that takes care of the
 start of the model as well as the new nodes arrival.
 
-### Default initializer: mandatory
+### Default Initializer - mandatory step
 
 The new attributes need to be initialized to a default value for new nodes.
 Usually `0` or `NA` and will be updated by the intervention as the model runs.
@@ -52,7 +56,7 @@ get_default_attrs <- function(dat) {
 This step is mandatory for attributes. Default value **have to be
 provided**.
 
-### Conditional initialization
+### Conditional Initialization - Optional Step
 
 In most cases the simple (and mandatory) approach above is enough. However, in
 some more complex models, the value of some attributes upon initialization or
