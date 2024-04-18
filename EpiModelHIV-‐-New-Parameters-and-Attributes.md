@@ -18,7 +18,7 @@ The value on the xlsx file should correspond to a "no intervention" scenario.
 This way when you run your model with the default parameters, your new
 intervention will not be turned on.
 
-### Updating your EpiModelHIV-p branch
+### Updating your EpiModelHIV-p Branch
 
 Once new parameters are added to the xlsx file, you should copy it in the "inst/" folder of your EpiModelHIV-p repo and push to GitHub. This way the automated testing can validate the default behavior of your model.
 
@@ -31,7 +31,7 @@ These new attributes need to be initialized for every node on the model.
 `EpiModelHIV` now offers a unique initialization mechanism that takes care of the
 start of the model as well as the new nodes arrival.
 
-### Default Initializer - mandatory step
+### Default Initializer - mandatory
 
 The new attributes need to be initialized to a default value for new nodes.
 Usually `0` or `NA` and will be updated by the intervention as the model runs.
@@ -56,7 +56,7 @@ get_default_attrs <- function(dat) {
 This step is mandatory for attributes. Default value **have to be
 provided**.
 
-### Conditional Initialization - Optional Step
+### Conditional Initialization - optional
 
 In most cases the simple (and mandatory) approach above is enough. However, in
 some more complex models, the value of some attributes upon initialization or
