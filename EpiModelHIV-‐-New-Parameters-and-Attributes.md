@@ -20,7 +20,7 @@ intervention will not be turned on.
 
 ### Updating your EpiModelHIV-p branch
 
-Once new parameters are added to the xlsx file, you should copy it in the "inst/" folder of your EpiModelHIV-p repo and push to GitHub. This way the automated testing will could validate the default behavior of your model.
+Once new parameters are added to the xlsx file, you should copy it in the "inst/" folder of your EpiModelHIV-p repo and push to GitHub. This way the automated testing can validate the default behavior of your model.
 
 ## Adding New Attributes
 
