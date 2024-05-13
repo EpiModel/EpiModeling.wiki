@@ -49,3 +49,8 @@ scp ~/project1/file.rda sph:/projects/epimodel/NETID/project1/
 
 Note that this depends on properly setting up the `config` file in the previous file. If you have not done that, substitute `sph` above with `NETID@clogin01.sph.emory.edu`.
 
+## FileZilla - GUI
+
+Even though it's recommended to get familiar with navigating the HPC filesystem with the command line, there are graphical software that can help with moving files from and to the HPC.
+
+[FileZilla](https://wiki.filezilla-project.org/Documentation) is one such software. 
