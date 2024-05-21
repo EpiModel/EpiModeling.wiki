@@ -1,3 +1,17 @@
+## Getting familiar with the HPC interface
+
+When you connected to the HPC, you will almost exclusively work with a Command Line Interface (CLI). In order to get familiar with it we suggest you read the following:
+
+- [Getting Started with RSPH's HPC](https://scholarblogs.emory.edu/rsph-hpc/getting-started/)
+- [Basic Linux Commands](https://scholarblogs.emory.edu/rsph-hpc/basic-linux-commands/)
+- [Ubuntu's guide to the CLI](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
+
+### A few tips
+
+- Pressing the Up and Down arrow at the command line will navigate through the command you previously typed
+- Pressing the Tab key at the command line triggers auto completion of command or file paths. Pressing it twice lists the possible completions
+- Pressing Ctrl+R starts the command history search: type some character and the previous matching command will show up. Press Ctrl+R again to cycle the potential matches
+
 ## Connecting to HPC with SSH
 You can use SSH keys to connect to the Emory HPC without the need to enter your password every time you connect. The steps here are first to generate a public/private ssh key pair and second to copy the key to the HPC system. There are two general approaches, the latter of which seems to work for Windows users better.
 
