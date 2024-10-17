@@ -18,3 +18,11 @@ chown -R :epimodel /projects/epimodel/renv
 chmod -R g+rwx /projects/epimodel/renv
 ```
  
+## Updating ARTnet examples
+
+1. run the script `R/A-networks/initialize.R`
+2. run `epistats <- ARTnet::trim_epistats(epistats)`
+3. run `saveRDS(epistats, fs::path(path_to_artnet, "inst", "epistats-example.rds"))
+4. run `saveRDS(netstats, fs::path(path_to_artnet, "inst", "netstats-example.rds"))
+
+Do not trim `netstats`
