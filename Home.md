@@ -34,7 +34,7 @@ If you are starting a new applied modeling project (either with EpiModelHIV or E
 * [Applied Modeling Project Structure](wiki/Applied-Modeling-Project-Structure)
 * [Applied Modeling Project Components and Interactions](wiki/Applied-Modeling-Project-Components-and-Interactions)
 * [Automated Calibration with `swfcalib`](https://epimodel.github.io/swfcalib/articles/swfcalib.html)
-* [Coding Conventions](wiki/EpiModelHIV-‐-code-conventions)
+* [Code Conventions](wiki/EpiModelHIV-‐-code-conventions)
 
 ## Admin Infos
 
