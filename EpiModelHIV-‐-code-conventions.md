@@ -4,20 +4,21 @@ Work In Progress
 
 ```r
 new_module <- function(dat, at) {
-  ## Attributes
+  ##Inputs
+  # Attributes
   an.attribute <- get_attr(dat, "an.attribute")
 
-  ## Parameters
+  # Parameters
   a.param <- get_param(dat, "a.param")
 
   ## Process
   an.attribute <- an.attribute + a.param
 
   ## Output
-  # Store back the attributes
+  # Attributes
   dat <- set_attr(dat, "an.attribute", an.attribute)
 
-  # Make the epi trackers
+  # Epi Trackers
   dat <- set_epi(dat, "high.attributes", at, an.attribute > 10)
 
   return(dat)
