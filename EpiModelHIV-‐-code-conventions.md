@@ -1,5 +1,29 @@
 Work In Progress
 
+## Module Structure
+
+```r
+new_module <- function(dat, at) {
+  ## Attributes
+  an.attribute <- get_attr(dat, "an.attribute")
+
+  ## Parameters
+  a.param <- get_param(dat, "a.param")
+
+  ## Process
+  an.attribute <- an.attribute + a.param
+
+  ## Output
+  # Store back the attributes
+  dat <- set_attr(dat, "an.attribute", an.attribute)
+
+  # Make the epi trackers
+  dat <- set_epi(dat, "high.attributes", at, an.attribute > 10)
+
+  return(dat)
+}
+```
+
 ## Naming
 
 - parameters are `lower.dot.case`
