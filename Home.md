@@ -20,6 +20,7 @@ These are general coding tips and suggestions for work across our software packa
 4. [Assorted tips and tricks for Windows Users](https://github.com/EpiModel/EpiModeling/wiki/Assorted-Tips-and-Tricks-for-Windows-Users)
 5. [Access to the ARTnet Dataset](https://github.com/EpiModel/ARTnet#data-use-agreement)
 6. [Copying a private branch to a public repository on Github](https://github.com/EpiModel/EmoryHPC/wiki/Copying-a-private-branch-to-a-public-repository)
+7. [Coding Good Practices and Some Tips](https://github.com/EpiModel/EpiModeling/wiki/Coding-Good-Practices-and-Some-Tips)
 
 ### Applied Modeling Workflow
 If you are starting a new applied modeling project (either with EpiModelHIV or EpiModelCOVID), we recommend you follow the general steps listed in the following two tutorials.
