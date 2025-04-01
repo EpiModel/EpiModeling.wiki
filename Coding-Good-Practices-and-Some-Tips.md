@@ -7,6 +7,10 @@ Before going into some specifics, here are a few common rule one should try to f
 - Code is read way more than it is written: Make the code clear for an external user (you in a week)
 - Make it work first, optimize second: when in doubt make the code safe 
 
+# Coding Base Resources
+
+It is highly recommended to read the [R for Data Science book](https://r4ds.hadley.nz/). It will give you a good foundation for your R coding journey. 
+
 # Naming conventions
 
 ## Attributes and parameters
