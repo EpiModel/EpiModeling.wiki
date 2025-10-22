@@ -11,6 +11,7 @@ In our typical approach, we have our EpiModel extension software repository (Epi
 5. Use `renv::update`, which will pull the new version of your software repo
 6. Restart Rstudio in the project repo
 7. Run your code from the top of the script
+8. If everything is running well, make sure to update your `renv.lock` file with the current version of the software package (e.g., EpiModelHIV) with `renv::snapshot()` 
 
 #### Shorter-Term Approach
 1. Update the software repo (e.g., add code to a module in EpiModelHIV)
