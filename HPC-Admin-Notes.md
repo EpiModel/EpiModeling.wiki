@@ -68,7 +68,7 @@ Each user has their own renv cache in `~/.cache/R/renv` (the renv default). Ther
 
 ## Housekeeping
 
-- `/projects/epimodel/renv_shared_cache` (owner `aleguil`, 339 MB) is an old shared renv cache for R 4.3 only, last written 1/15/24 and not used by any current project. `/projects/epimodel/shared/compilers.yaml` (5/31/22) is a Spack 0.x compilers file that Spack 1.x ignores, and the wiki no longer tells users to copy it. Both can be retired by moving them into `/projects/epimodel/_retired/2026-10-12/` with a short `README.txt` and deleting that folder after a few months.
+- On 10/12/26 we moved two unused items into `/projects/epimodel/_retired/2026-10-12/`: `renv_shared_cache` (owner `aleguil`, 339 MB), an old shared renv cache for R 4.3 only, last written 1/15/24; and the `shared/` folder holding `compilers.yaml` (5/31/22), a Spack 0.x compilers file that Spack 1.x ignores. To restore them, move them back to `/projects/epimodel/`. Delete the folder after 1/12/27 if nobody has asked for them.
 
 ## ARTnet example objects
 
