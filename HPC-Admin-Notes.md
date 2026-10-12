@@ -8,40 +8,22 @@ R and other tools come from the lab's Spack instance at `/projects/epimodel/spac
 - Configuration scopes, highest priority first: `etc/spack/` in the instance, the user's `~/.spack`, the site scope `etc/spack/site/`, system, and defaults.
 - `/projects/epimodel/spack/var/spack/repos/builtin` is an old Spack 0.x recipe tree (742 MB, 12/4/24) that Spack 1.x does not use.
 
-### Package recipes: one clone per user
+### Package recipes: one shared clone
 
-`etc/spack/defaults/base/repos.yaml` points the `builtin` package repository at GitHub with no shared destination, so every user's first Spack command clones `spack/spack-packages` into `~/.spack/package_repos/` (about 1.2 GB of home quota and two minutes; it also happens inside a job with a fresh home directory). A shared, read-only clone avoids this. It was tested on 10/12/26 with a user-scope `repos.yaml` pointing at a read-only clone: `spack load r@4.6.1` took under a second with no clone, and loaded the same R prefix as before. To set it up at site scope, run as `sjennes` on the login node:
+Spack 1.x keeps its package recipes in a separate git repository, `spack/spack-packages`. By default each user's first Spack command clones it into `~/.spack/package_repos/` (about 1.2 GB of home quota and two minutes, also inside a job with a fresh home directory). Since 10/12/26 the site configuration `/projects/epimodel/spack/etc/spack/site/repos.yaml` points everyone at one shared, group-readable clone instead:
 
-```bash
-. /projects/epimodel/spack/share/spack/setup-env.sh
-DEST=/projects/epimodel/spack/var/spack/package_repos/spack-packages
-COMMIT=63d7f6f57dfce15fd1181436cd7400b1b25663b2   # the commit in use on 10/12/26
-SITE=/projects/epimodel/spack/etc/spack/site/repos.yaml
-if [ -e "$SITE" ]; then cp -p "$SITE" "$SITE.bak-2026-10-12"; fi
-mkdir -p "$(dirname "$DEST")"
-git init --quiet "$DEST"
-git -C "$DEST" remote add origin https://github.com/spack/spack-packages.git
-git -C "$DEST" config feature.manyFiles true
-git -C "$DEST" fetch --quiet --depth=2 origin "$COMMIT"
-git -C "$DEST" checkout --quiet -b develop "$COMMIT"
-git -C "$DEST" config branch.develop.remote origin
-git -C "$DEST" config branch.develop.merge refs/heads/develop
-chmod -R g+rX,go-w "$DEST"
-cat > "$SITE" <<'EOF'
-# Shared clone of the builtin package recipes, so users do not each clone
-# spack-packages into ~/.spack/package_repos. Owned by sjennes, read-only for
-# the group. Update it as sjennes with: spack repo update builtin
+```yaml
 repos:
   builtin:
     git: https://github.com/spack/spack-packages.git
     destination: /projects/epimodel/spack/var/spack/package_repos/spack-packages
-EOF
-chmod 644 "$SITE"
-spack config blame repos | grep destination   # should cite etc/spack/site/repos.yaml
-spack load r@4.6.1 && type -P R
 ```
 
-To undo it, rename `etc/spack/site/repos.yaml`. Once it is in place, remove the "first Spack command" warning from [[Using R via Spack on the HPC|Using-R-via-Spack-on-the-HPC#load-spack]].
+The clone is owned by `sjennes` and read-only for the group. It was set up at commit `63d7f6f5` (10/6/26), the commit the R builds were made with, and was checked on 10/12/26: a new user's `spack load r@4.6.1` takes about a second without cloning anything, and loads the same R builds as before, on the login node and on compute nodes.
+
+- To update the recipes, run `spack repo update builtin` as `sjennes`. Updating changes recipes, not installed packages; check that `spack load r@4.6.1` and `spack load r@4.5.1` still find the same builds afterward.
+- To undo the setup, rename `etc/spack/site/repos.yaml`; users then clone their own copy again on their next Spack command.
+- Users' old private clones in `~/.spack/package_repos/` are no longer used and can be deleted.
 
 ### What is installed in the Spack R libraries
 

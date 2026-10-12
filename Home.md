@@ -93,11 +93,14 @@ Project jobs are generated on your computer with `slurmworkflow` and `EpiModelHP
 
 Background: the [slurmworkflow documentation](https://epimodel.github.io/slurmworkflow/) and the EpiModelHPC article [Using slurmworkflow with EpiModel](https://epimodel.github.io/EpiModelHPC/articles/epimodelhiv-slurmworkflow.html).
 
-## 6. Analyze results
+## 6. Calibrate and analyze
 
-1. [[Programmatically Defining Scenarios|Programmatically-Defining-Scenarios]]
-2. [[Processing Intervention Results|Processing-Intervention-Results]]: outcomes, infections averted, and formatted tables.
-3. Calibration: start with the Template's [calibration guide](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/C-calibration/README.md) and its working calibration workflow, [`workflow-swfcalib.R`](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/C-calibration/workflow-swfcalib.R). The [swfcalib documentation](https://epimodel.github.io/swfcalib/articles/swfcalib.html) explains the concepts.
+1. [[Calibrating a Model|Calibrating-a-Model]]: targets, ballpark runs, and automated calibration with swfcalib.
+2. [[Making a Restart Point|Making-a-Restart-Point]]: the saved burn-in that calibration and intervention runs start from, and when to make a new one.
+3. [[Programmatically Defining Scenarios|Programmatically-Defining-Scenarios]]
+4. [[Processing Intervention Results|Processing-Intervention-Results]]: outcomes, infections averted, and formatted tables.
+
+The Template's [calibration guide](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/C-calibration/README.md) lists every file in chapter C, and the [swfcalib documentation](https://epimodel.github.io/swfcalib/articles/swfcalib.html) explains the package.
 
 ## 7. Publish
 

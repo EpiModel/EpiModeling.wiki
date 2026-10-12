@@ -201,7 +201,7 @@ scp -r workflows/interventions sph:/projects/epimodel/<netid>/<Project>/workflow
 ssh sph "cd /projects/epimodel/<netid>/<Project> && ./workflows/interventions/start_workflow.sh"
 ```
 
-For calibration, `R/C-calibration/workflow-swfcalib.R` in the Template is the working reference; the [swfcalib vignette](https://epimodel.github.io/swfcalib/articles/swfcalib.html) explains the concepts, but its workflow code is out of date.
+For calibration and restart points, see [[Calibrating a Model|Calibrating-a-Model]] and [[Making a Restart Point|Making-a-Restart-Point]].
 
 ## Monitoring, cancelling, and getting results
 

@@ -36,7 +36,9 @@
 - [[Project workflows|Running-Project-Workflows-on-the-HPC]]
 - [[Checkpoints|Running-network-models-with-checkpoints]]
 
-**6. Analysis**
+**6. Calibrate and analyze**
+- [[Calibration|Calibrating-a-Model]]
+- [[Restart points|Making-a-Restart-Point]]
 - [[Defining scenarios|Programmatically-Defining-Scenarios]]
 - [[Processing results|Processing-Intervention-Results]]
 

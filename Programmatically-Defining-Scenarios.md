@@ -1,4 +1,4 @@
-Who this is for: anyone setting up intervention scenarios for a project. Before you start: a project built from the EpiModelHIV-Template ([[Getting Started with EpiModelHIV|Getting-Started-with-EpiModelHIV]]), ideally with a calibrated restart point from chapter C.
+Who this is for: anyone setting up intervention scenarios for a project. Before you start: a project built from the EpiModelHIV-Template ([[Getting Started with EpiModelHIV|Getting-Started-with-EpiModelHIV]]), ideally with a calibrated restart point from chapter C ([[Making a Restart Point|Making-a-Restart-Point]]).
 
 ## What a scenario is
 

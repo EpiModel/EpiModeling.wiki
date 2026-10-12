@@ -18,7 +18,7 @@ Spack is installed in our group folder. Load it into your current shell with:
 
 You will type this often, so add the `lspack` alias from [[Setting Up Your HPC Environment|Setting-up-your-HPC-environment#shell-aliases]].
 
-The first Spack command you ever run downloads Spack's package recipes into `~/.spack`. It takes about two minutes, prints many lines like `remote: Counting objects`, uses about 1.2 GB of your 25 GB home quota, and happens only once; after that, Spack commands take about a second. Run your first Spack command on the login node, not inside a batch job.
+Spack commands take about a second. If you used Spack on the cluster before October 2026, you may have a private copy of Spack's package recipes in `~/.spack/package_repos/` (about 1.2 GB of your home quota). The lab now shares one copy, so you can delete yours with `rm -rf ~/.spack/package_repos`.
 
 ## Which version of R to use
 

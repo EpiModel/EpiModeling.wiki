@@ -5,7 +5,7 @@ Short definitions of terms used across this wiki, with links to where you will l
 - **ARTnetData**: the private R package that holds the ARTnet limited-use data. Access requires a data use agreement with Sam (see [[Home|Home#artnetdata]]).
 - **`at`**: the current time step inside a module.
 - **attribute**: a value stored for each node (person), such as `age` or `status`. Read with `get_attr()` and written with `set_attr()`.
-- **calibration**: adjusting uncertain parameters until model outputs match observed targets. See the Template's [calibration guide](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/C-calibration/README.md).
+- **calibration**: adjusting uncertain parameters until model outputs match observed targets. See [[Calibrating a Model|Calibrating-a-Model]].
 - **checkpoint**: a saved simulation state that lets `netsim()` resume after an interruption. See [[Running Network Models with Checkpoints|Running-network-models-with-checkpoints]].
 - **compute node**: a cluster machine that runs your jobs. You reach one only through Slurm (`srun` or `sbatch`). See [[Running R Interactively with srun|Running-R-interactively-with-srun]].
 - **`control_msm()`, `param_msm()`, `init_msm()`**: EpiModelHIV functions that set the simulation controls (including which module functions run), the parameters, and the initial conditions.
@@ -32,7 +32,7 @@ Short definitions of terms used across this wiki, with links to where you will l
 - **project repository**: your applied project (scripts, inputs, results), created from the template. Compare **software repository**.
 - **pull request (PR)**: on EpiModelHIV-p, each project keeps one PR from its branch open (never merged) so the team can see how it differs from the default branch and so automated checks run.
 - **renv, `renv.lock`, `renv.lock.hpc`**: `renv` records the exact package versions a project uses. `renv.lock` is the full list for your computer; `renv.lock.hpc` is a shorter list that cluster jobs restore before they run. See [[Using renv for Reproducible R Environments|Using-renv-for-Reproducible-R-Environments]].
-- **restart point**: a simulation saved at the end of calibration and used as the starting state for intervention runs.
+- **restart point**: the saved end state of a burn-in simulation, used as the starting state for later calibration and intervention runs. See [[Making a Restart Point|Making-a-Restart-Point]].
 - **scenario**: a named set of parameter changes applied at a given time step, turned into a list with `EpiModel::create_scenario_list()`.
 - **Slurm**: the job scheduler on the RSPH cluster. Common commands: `srun`, `sbatch`, `squeue`, `scancel`. See [[Monitoring and Managing Slurm Jobs|Monitoring-and-Managing-Slurm-Jobs]].
 - **slurmworkflow**: an R package that writes a chain of Slurm jobs (a workflow) into a folder that you copy to the cluster and start with `start_workflow.sh`. See [[Running Project Workflows on the HPC|Running-Project-Workflows-on-the-HPC]].
