@@ -1,168 +1,144 @@
-This page details one suggested strategy for interactively writing and/or debugging EpiModel code. In practice, it is often helpful to write new EpiModel while inside an EpiModel function, so you can view and test the data structures interactively. R's debugging tools facilitate this, and Rstudio's debugging browsers make this even easier. Here is a [general tutorial](https://rstats-wtf.github.io/wtf-debugging-slides/#/title-slide) on various debugging approaches with R/Rstudio; below we present a more specific set of suggestions and instructions for debugging when using EpiModel and related packages.
+Who this is for: anyone changing model code in EpiModelHIV-p (or EpiModelCOVID). Before you start: a working project from [[Getting Started with EpiModelHIV|Getting-Started-with-EpiModelHIV]].
 
-### Reloading Updated EpiModel Code
-In our typical approach, we have our EpiModel extension software repository (EpiModelHIV or EpiModelCOVID) and we have a project repository. When writing code, it is helpful to have two Rstudio windows open, with a Rstudio project for each window (this is your `XXX.Rproj` file in the root directory). When making any updates to the software repo, you then have them pulled into the project repo for them to be "seen" by your project repo scripts. There are two ways of doing this:
+This page describes how we write and debug EpiModel module code interactively. The examples use EpiModelHIV in a project built from the [EpiModelHIV-Template](https://github.com/EpiModel/EpiModelHIV-Template), but the same tools work for EpiModelCOVID and for any model built with EpiModel. If your model runs without errors but produces strange results, continue with [[Diagnostic of an EpiModel Module|Diagnostic-of-an-EpiModel-Module]] after this page.
 
-#### Longer-Term Approach
-1. Update the software repo (e.g., add code to a module in EpiModelHIV)
-2. Commit those changes to your branch of the software repo on Github
-3. Switch over to your project repo
-4. Restart Rstudio in the project repo (command-shift-0 on a Mac)
-5. Use `renv::update`, which will pull the new version of your software repo
-6. Restart Rstudio in the project repo
-7. Run your code from the top of the script
-8. If everything is running well, make sure to update your `renv.lock` file with the current version of the software package (e.g., EpiModelHIV) with `renv::snapshot()` 
+For general background on debugging in R, see the [debugging chapter of Advanced R](https://adv-r.hadley.nz/debugging.html) and the [RStudio debugging guide](https://docs.posit.co/ide/user/ide/guide/code/debugging.html).
 
-#### Shorter-Term Approach
-1. Update the software repo (e.g., add code to a module in EpiModelHIV)
-2. Switch over to your project repo
-3. “Soft reload” the updated version of the software with `pkgload::load_all(local/path/to/EpiModelHIV)`. This `load_all` is a handy function that reloads in place an updated R package, without even the need to restart R. One downside is that the updated version needs to be reloaded in this way if you restart R. 
-4. Run the script from the control settings onward. Instead of rerunning your entire script, you only need to rerun the control settings (e.g., `control.net` or `control_msm` again), as this ensures any updated module code gets pulled in to `netsim` simulations. 
+## Loading your updated module code
 
-The benefits of the shorter-term approach is that it is much quicker and flexible, if you are making lots of minor edits or updates and want to test them interactively. But the downsides are that the version of the R package loaded with `pkg_load` will not carry over if you restart R, or if you switch computers (e.g., from your local computer to the HPC). For that, you will need to use the longer-term approach, which ensures that the specific version of the software gets stored in a way that is accessible to you on other computers or in the future. 
+Every applied project pairs a *project repo* (scripts, inputs, and outputs) with a *software repo* (your branch of EpiModelHIV-p, which holds the modules). Keep both open in separate RStudio windows, each opened from its `.Rproj` file. You edit modules in the software repo and run them from scripts in the project repo, so after every edit the project's R session has to load the new code. There are two ways to do that.
 
-### Writing Code in Debug/Browser Mode in R
-It is helpful to walk through this approach to writing code with a specific example. Let's say we are working on a EpiModelCOVID project and we want to update the disease progression module, which is currently within a function called `progress_covid`. Here is a listing of our control settings that show all the modules and associated functions:
+### While you are developing: `load_all()`
+
+`pkgload::load_all()` loads a package directly from its source folder without installing it. The Template wraps it in a helper, `load_local_EpiModelHIV()`, which reads the location of your EpiModelHIV-p clone from the `EPIMODELHIV_DIR` variable in the project's `.Renviron` file. To set it up once, run `usethis::edit_r_environ("project")`, add a line such as `EPIMODELHIV_DIR="~/git/EpiModelHIV-p"`, save the file, and restart R.
+
+The development loop, as in the Template's [`R/B-model_dev/2-debug_modules.R`](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/B-model_dev/2-debug_modules.R), is:
+
+1. Edit a module in your EpiModelHIV-p clone and save the file.
+2. In the project repo, reload the package with `load_local_EpiModelHIV()`.
+3. Re-create the control settings with `control_msm()`.
+4. Run `netsim()`.
 
 ```r
-pkgload::load_all("~/git/EpiModelCOVID")
-control <- control.net(nsteps = 100,
-                       nsims = 1,
-                       ncores = 1,
-                       initialize.FUN = init_covid_corporate,
-                       aging.FUN = aging_covid,
-                       departures.FUN = deaths_covid_corporate,
-                       arrivals.FUN = arrival_covid_corporate,
-                       resim_nets.FUN = resim_nets_covid_corporate,
-                       infection.FUN = infect_covid_corporate,
-                       recovery.FUN = progress_covid,
-                       dx.FUN = dx_covid,
-                       vax.FUN = vax_covid,
-                       prevalence.FUN = prevalence_covid_corporate,
-                       module.order = c("aging.FUN",
-                                        "departures.FUN",
-                                        "arrivals.FUN",
-                                        "resim_nets.FUN",
-                                        "infection.FUN",
-                                        "recovery.FUN",
-                                        "dx.FUN",
-                                        "vax.FUN",
-                                        "prevalence.FUN"),
-                       resimulate.network = TRUE,
-                       tergmLite = TRUE)
+load_local_EpiModelHIV()
+
+source("R/shared_variables.R", local = TRUE)
+source("R/B-model_dev/z-context.R", local = TRUE)
+source("R/netsim_settings.R", local = TRUE)   # creates param and init
+est <- readRDS(path_to_est)
+
+control <- control_msm(nsteps = 52, ncores = 1)
 sim <- netsim(est, param, init, control)
 ```
 
-Here you can see my local location of the `EpiModelCOVID` package, referenced in that `load_all` function call. We will use a locally loaded version of the package using `load_all` because it will be updated a bit in our coding. To start, we run this model as is, and it runs without error out to 100 time steps, as requested and expected.
+Step 3 matters. `control_msm()` stores the module functions themselves (for example `control$hivtest.FUN`), not their names. A `control` object created before the reload keeps running the old version of every module, and `debugonce()` on the reloaded function will not trigger. You do not need to re-create `param`, `init`, or the network estimates.
 
-#### The debug function
+Two things to know about `load_all()`:
 
-Next, to "see inside" the progression module, we can "debug" that specific function. Before running `netsim` again, we run:
+- Always use `ncores = 1`. With `ncores > 1`, `netsim()` runs simulations in separate R workers, and those workers load the installed package, not your development code.
+- It lasts only for the current R session and only on your computer. To run the new code on the HPC, or to share it, install it into the project library as described next.
+
+### When a change is ready: install it into the project library
+
+1. Commit the change in the software repo and push it to your branch on GitHub.
+2. In the project repo, restart R (Session > Restart R, or Cmd+Shift+0 on a Mac, Ctrl+Shift+F10 on Windows).
+3. Install your branch into the project's renv library with `renv::install("EpiModel/EpiModelHIV-p@<your-branch>")`. The GitHub repository is called `EpiModelHIV-p`, but the R package it contains is `EpiModelHIV`. The repository is private, so this needs a GitHub token; see [[Using renv for Reproducible R Environments|Using-renv-for-Reproducible-R-Environments]].
+4. Restart R and run your scripts from the top, this time with `library(EpiModelHIV)` instead of `load_local_EpiModelHIV()`.
+5. If everything works, record the new version with `renv::snapshot()`, then commit and push `renv.lock`.
+
+The HPC runs whatever version is installed in your local project library: the workflow scripts build `renv.lock.hpc` from it (see [[Running Project Workflows on the HPC|Running-Project-Workflows-on-the-HPC]]). Code that you have only loaded with `load_all()` never reaches the cluster.
+
+When you change the engine, also bump the `Version` field in EpiModelHIV-p's `DESCRIPTION` (for example from `3.3.2` to `3.3.2.9000`), so that installed builds can be told apart with `packageVersion("EpiModelHIV")`.
+
+## Stepping through a module
+
+### `debugonce()`
 
 ```r
-debug(progress_covid)
+load_local_EpiModelHIV()
+control <- control_msm(nsteps = 52, ncores = 1)
+debugonce(hivtest_msm)
 sim <- netsim(est, param, init, control)
 ```
 
-And now, when the model gets to the progression module, we enter into debug mode. The script for the function pops up:
+When `netsim()` reaches the HIV testing module, R pauses on the first line of `hivtest_msm()`, opens the function in the editor, and changes the console prompt to `Browse[1]>`. A toolbar appears above the console with Next (`n`), Step into function (`s`), Finish function or loop (`f`), Continue (`c`), and Stop (`Q`). You can click the buttons or type the letters at the prompt.
 
-<img width="437" alt="Screen Shot 2022-06-01 at 3 39 59 PM" src="https://user-images.githubusercontent.com/2521570/171488098-74378b41-f37c-4df3-9bd3-3655ba1f3424.png">
+While paused, you can:
 
-And in the console, we have some navigation controls for debug mode:
+- run the module one line at a time with Next;
+- print any object by typing its name at the prompt, for example `table(race)` or `summary(hiv.test.last)`;
+- see the module's local variables in the Environment pane;
+- try new code by typing it at the prompt, or by selecting lines in the editor and running them with Cmd+Enter (Ctrl+Enter on Windows).
 
-<img width="699" alt="Screen Shot 2022-06-01 at 3 40 12 PM" src="https://user-images.githubusercontent.com/2521570/171488327-b924ff21-8592-4ab3-adf5-911972885309.png">
+Editing the source file while paused does not change the code that is running. When you have a fix, save the file, reload with `load_local_EpiModelHIV()`, re-create `control`, and run `netsim()` again.
 
-By clicking the `Next` button, we can progress down through the code, line by line, to see how it is being evaluated. 
+`debugonce()` pauses only the first time the function is called. `debug(hivtest_msm)` pauses every time it is called, which for a module means every time step, until you run `undebug(hivtest_msm)`.
 
-<img width="337" alt="Screen Shot 2022-06-01 at 3 43 54 PM" src="https://user-images.githubusercontent.com/2521570/171488743-9be5a4d5-78e2-4664-b60e-75dfdb4f6dbc.png">
+### `browser()`: pausing at a specific line or time step
 
-And notice that as this is happening, the data is defined in the Environment window:
-
-<img width="776" alt="Screen Shot 2022-06-01 at 3 44 02 PM" src="https://user-images.githubusercontent.com/2521570/171488824-eaafe1df-2911-45a7-a0f2-d7139d68d0b1.png">
-
-And you can also examine specific objects in the console too, for example by printing out a vector.
-
-<img width="996" alt="Screen Shot 2022-06-01 at 3 44 13 PM" src="https://user-images.githubusercontent.com/2521570/171488890-af317f4a-6f37-4450-8f23-5cd8ab9ccc99.png">
-
-You can now edit the code in place in the function script window. 
-
-<img width="409" alt="Screen Shot 2022-06-01 at 3 47 43 PM" src="https://user-images.githubusercontent.com/2521570/171489263-14a18fbc-79db-4327-9e74-75ee49f3ba7a.png">
-
-And then continue running the function. Note, when the lines change, the Next function may not continue to work, but you can still execute each subsequent line in the function with Cmd+enter (Mac) or Control+enter (Windows).
-
-When you are ready to exit this view into the function, click the Stop button on the debug mode browser. You can manually stop the debugging of any function with `undebug(function_name)`. 
-
-If you run the model again, it will put you back into debugging that older version of the function. If you want to run the code you have updated, `load_all` the package, run the control settings, then `netsim`. 
-
-#### The browser Function
-An alternative to using the `debug` function that has some advantages is to use the `browser` function instead. However, when you use `browser`, it is necessary to edit the code before running the function to enter into the function. Here is an example:
-
-Let's say we want to start the debugging/editing of our function not at the top, but somewhere in the middle of function. We can write in `browser()` at the specific point where we want the debug entry to start:
-
-<img width="596" alt="Screen Shot 2022-06-01 at 3 56 10 PM" src="https://user-images.githubusercontent.com/2521570/171490622-0ba2595b-62e1-4ecd-b71b-1816f8b11655.png">
- 
-Next, save that file, reload the package with `load_all`, rerun the control settings, then `netsim`. This will pop up right into debug model right at that point in the code. And we can test, write, and edit from there. When we are done editing, we need to remove that `browser()` function call from our code, reload the package, rerun the control settings, and then `netsim`. 
-
-There are a couple advantages to `browser` over `debug`:
-1. You can enter into a function at any point, rather than just at the top. This is helpful for long functions so you don't have to click Next a lot of times.
-2. You can use conditional logic to enter into the browser function only when certain conditions apply. For example, perhaps we only want to test our code at time step 25 because the initial conditions at time step 1 or 2 are not ideal for model testing. You can do that with:
+To start in the middle of a module, or only when some condition holds, add a call to `browser()` in the module source. For example, in `hivtest_msm()`, after `test_pos_ids` is created:
 
 ```r
-if (at == 25) browser()
+if (at == 25 && length(test_pos_ids) > 0) browser()
 ```
 
-where at is the time step counter. You can also use any other conditional logic here (e.g., only starting browser if the `i.num >= 10` or any other condition).
+Save the file, reload, re-create `control`, and run `netsim()`. R pauses at that line at time step 25 (`at` is the current time step), and only if someone tested positive. Any condition works. Remove the `browser()` line before you commit.
 
-#### The recover Option
-In many cases with our models, errors are random and unpredictable because the models are stochastic by nature. One time running a model, we might get an error at time step 10 and another time at time step 57. It is time consuming to use `debug` or `browser` in these cases because we do not want to keep cycling through the Next button over and over to run the model multiple time steps to see when an error will occur. Fortunately, this is not necessary. 
+### `options(error = recover)`: entering a module when it crashes
 
-Instead, you can specify what R should do when it encounters an error. For example, here is a random error that I built in. It will run at a random time step, and it will generate an error because there is no parameter named `new.param`. 
-
-<img width="447" alt="Screen Shot 2022-06-01 at 4 10 39 PM" src="https://user-images.githubusercontent.com/2521570/171492883-127cdd00-ef95-478d-b1b7-5b4cb217d878.png">
-
-Accordingly, it generates this error message:
-
-<img width="721" alt="Screen Shot 2022-06-01 at 4 10 49 PM" src="https://user-images.githubusercontent.com/2521570/171492794-622948b7-a043-468f-bee2-702ea03857ec.png">
-
-This is a helpful error message in that it tells what the error is and where it is located. But if we wanted to do something about it, it may be difficult to recreate the conditions that generated the error. In this case, we can tell R that instead of stopping and reporting the error message, it should put us in debug mode at the point of the error. We do this by specifying that option with:
+Our models are stochastic, so an error may appear at step 10 in one run and at step 57 in the next. Instead of stepping through every time step, tell R to pause wherever the error happens:
 
 ```r
 options(error = recover)
+sim <- netsim(est, param, init, control)
 ```
 
-That needs to be run before you run `netsim`. With that, we now get this menu:
+When an error occurs, `netsim()` reports the module and time step, and R lists the calls that were running at that moment. For example, after adding `if (at == 4) get_param(dat, "new.param")` to the top of `hivtest_msm()`:
 
-```r
-	A ERROR occured in module 'recovery.FUN' at step 9
+```text
+A ERROR occured in module 'hivtest.FUN' at step 4
 Error in get_param(dat, "new.param") : 
   There is no parameter called `new.param` in the parameter list of the main list object (dat)
 
-Enter a frame number, or 0 to exit   
+Enter a frame number, or 0 to exit
 
 1: netsim(est, param, init, control)
-2: lapply(seq_len(control$nsims), function(s) {
-    netsim_loop(x, param, init, control, s)
-})
-3: FUN(X[[i]], ...)
-4: netsim_loop(x, param, init, control, s)
-5: withCallingHandlers(expr = {
-    if (!is.null(control[["initialize.FUN"]])) {
-        current_mod <- "initialize.FUN"
-        at <- 
-6: do.call(mod.FUN, list(dat, at))
-7: (function (dat, at) 
+2: Map(netsim_run, dat = dat_list, s = seq_along(dat_list))
+3: mapply(FUN = f, ..., SIMPLIFY = FALSE)
+4: (function (dat, s = 1) 
 {
-    active <- get_attr(dat, "active")
-    status <- get_attr(dat, "status")
-    statusTime <- get_attr(dat, "s
-8: mod-progress.R#27: get_param(dat, "new.param")
+    while (get_current_timestep(dat) < get_control(
+5: netsim_run_nsteps(dat, steps_to_run, s)
+6: netsim_run_modules(dat, s)
+7: withCallingHandlers(expr = {
+    current_mod <- "epimodel.internal"
+    dat <
+8: modules[[i]](dat, at)
+9: mod.hivtest.R#18: get_param(dat, "new.param")
 
 Selection: 
 ```
 
-Which is asking us at what layer in the code to start the debugging, in the sense that netsim calls a function which calls a function which calls a function and so on... We want to enter debugging in the layer closest to the error, which is usually but not always, the second to last layer. In this case, that means entering `7` as our selection, which puts us in debug mode right at the point of our error.
+Frames 1 to 7 are EpiModel's simulation loop. The frame that calls the module (here, frame 8, which shows `(dat, at)` as its arguments) is the module that failed: enter its number to browse inside `hivtest_msm()` as it was at the moment of the error, with `dat`, `at`, and all of the module's local variables available. The last frame is the call that raised the error; when the package is loaded with `load_all()`, it is labeled with the file and line number (`mod.hivtest.R#18`). If the error happened inside a helper function that your module calls, the helper gets its own frame after the module's. Enter `0` to leave the menu. When you are done, switch this behavior off with `options(error = NULL)`.
 
-<img width="523" alt="Screen Shot 2022-06-01 at 4 18 50 PM" src="https://user-images.githubusercontent.com/2521570/171494087-30159793-f883-4633-a1c2-76d39e04f69e.png">
+### Errors in batch runs and on the HPC
 
-From there, we can inspect and modify the code as needed. 
+`recover` needs an interactive session. For runs on the HPC, or with `ncores > 1`, add two control settings so that a failing simulation leaves evidence behind:
 
+```r
+control <- control_msm(
+  nsteps = 52 * 10,
+  .traceback.on.error = TRUE,
+  .dump.frame.on.error = TRUE
+)
+```
+
+`.traceback.on.error` prints the full call stack to the console or job log. `.dump.frame.on.error` saves the state of every frame of the failing simulation to a file named like `dump_20261012_100411_1.rda` in the working directory. Copy that file to your computer and explore it with:
+
+```r
+library(EpiModelHIV)
+load("dump_20261012_100411_1.rda")
+debugger(last.dump)
+```
+
+`debugger()` shows the same frame menu as `recover`. Dump files contain the whole `dat` object, so they can be large; delete them when you are done.

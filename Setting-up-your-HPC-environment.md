@@ -1,117 +1,138 @@
-## Getting familiar with the HPC interface
+Who this is for: anyone who has just logged in to the HPC for the first time. Before you start: finish [[Registering for and Logging in to the HPC|Registering-for-and-logging-in-to-HPC]].
 
-When you connected to the HPC, you will almost exclusively work with a Command Line Interface (CLI). In order to get familiar with it we suggest you read the following:
+## Getting familiar with the command line
 
-- [Getting Started with RSPH's HPC](https://scholarblogs.emory.edu/rsph-hpc/getting-started/)
-- [Basic Linux Commands](https://scholarblogs.emory.edu/rsph-hpc/basic-linux-commands/)
-- [Ubuntu's guide to the CLI](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
+On the HPC you work almost entirely at a command line. If that is new to you, these are good introductions:
 
-### A few tips
+- [The Linux Command Line](https://www.linuxcommand.org/tlcl.php), a free book recommended by RSPH IT. The first few chapters are enough to start.
+- [Ubuntu's guide to the command line](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
+- RSPH IT's [Getting Started](https://scholarblogs.emory.edu/rsph-hpc/getting-started/) and [Basic Linux Commands](https://scholarblogs.emory.edu/rsph-hpc/basic-linux-commands/) pages
 
-- Pressing the Up and Down arrow at the command line will navigate through the command you previously typed
-- Pressing the Tab key at the command line triggers auto completion of command or file paths. Pressing it twice lists the possible completions
-- Pressing Ctrl+R starts the command history search: type some character and the previous matching command will show up. Press Ctrl+R again to cycle the potential matches
+A few tips:
 
-## Connecting to HPC with SSH
-You can use SSH keys to connect to the Emory HPC without the need to enter your password every time you connect. The steps here are first to generate a public/private ssh key pair and second to copy the key to the HPC system. There are two general approaches, the latter of which seems to work for Windows users better.
+- The Up and Down arrows step through commands you typed before.
+- The Tab key completes command names and file paths. Press it twice to list the possible completions.
+- Ctrl+R searches your command history: type a few characters and the last matching command appears. Press Ctrl+R again to cycle through older matches.
 
-### Approach 1 with ssh-copy-id (Mac/Linux)
+## Connecting to the HPC with an SSH key
 
-`ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
+An SSH key lets you log in without typing your password every time. You make a key pair on your own computer and copy the public half to the HPC. Do this once on each computer you use.
 
-```bash
-ssh-keygen -f ~/.ssh/emory-hpc-key
-```
+### Mac
 
-will create a new key file `emory-hpc-key` in your `~/.ssh` folder. When running this command, you do not need a passphrase for this file (hit enter for no passphrase). 
-
-For the second step, you would copy that key over to the Emory HPC with
+In a terminal on your computer (not logged in to the HPC), replacing `<netid>` with your NetID:
 
 ```bash
-ssh-copy-id -i ~/.ssh/emory-hpc-key NETID@clogin01.sph.emory.edu
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -C "<netid>@emory.edu" -f ~/.ssh/emory-hpc-key
 ```
 
-### Approach 2 with manual copying (Windows)
-
-First, remember to run `set DISPLAY=` on the terminal you will be using.
-
-`ssh-keygen` is used to generate the key and `ssh-copy-id` is used to copy it to the Emory HPC. For example:
+Press Enter twice to skip the passphrase. This makes `~/.ssh/emory-hpc-key` (your private key; never share or copy it) and `~/.ssh/emory-hpc-key.pub` (the public key). Copy the public key to the HPC; this asks for your HPC password one last time:
 
 ```bash
-ssh-keygen -f %homepath%/.ssh/emory-hpc-key
+ssh-copy-id -i ~/.ssh/emory-hpc-key.pub <netid>@clogin01.sph.emory.edu
 ```
 
-Skip the passphrase by pressing enter. After running the above, there should be two new files in that directory: `%homepath%\.ssh\emory-hpc-key` and `%homepath%\.ssh\emory-hpc-key.pub`(`%homepath%` gets translated by windows to your user's home directory).
+### Windows
 
-Once your key is saved, you need to copy the public key to the HPC using this command on your local terminal window (this will require you to enter your HPC password): 
+Windows 10 and 11 include SSH. These commands are for PowerShell; in RStudio, choose it under Tools > Global Options > Terminal > "New terminals open with". Replace `<netid>` with your NetID:
 
+```powershell
+mkdir -Force "$env:USERPROFILE\.ssh"
+ssh-keygen -t ed25519 -C "<netid>@emory.edu" -f "$env:USERPROFILE\.ssh\emory-hpc-key"
 ```
-scp %homepath%\.ssh\emory-hpc-key.pub NETID@clogin01.sph.emory.edu:.
+
+Press Enter twice to skip the passphrase. Windows has no `ssh-copy-id`, so copy the public key over and add it by hand. On your computer (this asks for your HPC password):
+
+```powershell
+scp "$env:USERPROFILE\.ssh\emory-hpc-key.pub" <netid>@clogin01.sph.emory.edu:
 ```
 
-Finally, log in the HPC as before. In that HPC terminal, you will need to run two additinal commands:
+Then log in to the HPC with your password and run:
 
 ```bash
-cat emory-hpc-key.pub >> .ssh/authorized_keys
-chmod 0600 .ssh/authorized_keys
+cat ~/emory-hpc-key.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+rm ~/emory-hpc-key.pub
+exit
 ```
 
-Exit the HPC and try logging in again to see that it worked.
+The HPC creates `~/.ssh/authorized_keys` for you the first time you log in.
 
-```sh
-ssh <user>@clogin01.sph.emory.edu -i .ssh/emory-hpc-key
-```
+The Windows steps have not been tested on a Windows computer. If something does not work as written, post in `#coding-help` on the lab Slack so we can fix this page.
 
-The `-i` argument to `ssh` specifies which rsa key to use
-
-
-## Setting up a SSH config File (Optional)
-This is an optional but recommended step. It reduces the amount of typing/code needed to log in to the HPC and transfer files between computers.
-
-Using a `config` file with your ssh further automate the process for logging in to the system. On your local computer, navigate to the `%homepath%/.ssh` folder and see if you already have a file there named `config`. If not, create one and put this block in it. 
-The easiest way is to make the config file in Rstudio (File > New File > Text file) and save it to the "%homepath%/.ssh" folder.
+### Test the key
 
 ```bash
+ssh -i ~/.ssh/emory-hpc-key <netid>@clogin01.sph.emory.edu
+```
+
+In PowerShell, use `-i "$env:USERPROFILE\.ssh\emory-hpc-key"`. You should be logged in with no password prompt. The `-i` option tells `ssh` which key file to use.
+
+## Setting up an SSH config file
+
+A config file lets you type `ssh sph` instead of the full command, and lets `scp` and `rsync` use `sph:` as the HPC address. The rest of this wiki assumes you have it. The file is `~/.ssh/config` on a Mac and `C:\Users\<you>\.ssh\config` on Windows. If it already exists, add the block below to it. To create it, use RStudio (File > New File > Text File) and save it in that folder as `config`, with no extension. On Windows, turn on file name extensions in File Explorer to check it was not saved as `config.txt`.
+
+On a Mac, replacing `<netid>`:
+
+```text
 Host sph
     HostName clogin01.sph.emory.edu
-    User NETID
+    User <netid>
     IdentityFile ~/.ssh/emory-hpc-key
-    ControlPath ~/.ssh/master-%r@%h:%p
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+    Compression yes
     ControlMaster auto
-    ControlPersist no
-    ForwardX11 no
-    XAuthLocation /opt/X11/bin/xauth
+    ControlPath ~/.ssh/cm-%C
+    ControlPersist 10m
+```
+
+The `ServerAlive` lines keep the connection alive through short VPN interruptions. The `Control` lines let a second `ssh` or `scp` reuse an open connection so it starts instantly. If a connection ever hangs after the VPN drops, run `ssh -O exit sph`.
+
+On Windows, use the same block without the last three lines (Windows SSH does not support `ControlMaster`):
+
+```text
+Host sph
+    HostName clogin01.sph.emory.edu
+    User <netid>
+    IdentityFile ~/.ssh/emory-hpc-key
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
     Compression yes
 ```
 
-Once complete, you can now connect to the HPC with only:
+Now you can log in with:
 
 ```bash
 ssh sph
 ```
 
-## Shell Aliases
-On linux, aliases are helpful shortcuts to running common commands. On the HPC, you can see a current list of your aliases by just typing `alias`. 
+## Shell aliases
 
-Some helpful aliases for monitoring your HPC jobs and the state of the HPC nodes are:
-
-```bash
-alias myq='squeue -u NETID'
-alias noderep1='sinfo -o '\''%n %e %m %a %c %C'\'' '
-alias noderep2='sinfo --Node --long'
-alias noderep3='scontrol show node'
-```
-
-Anything that you type interactively on a repeated basis might be a good candidate for an alias.
-
-To create a new alias, you just need to edit the `.bashrc` file in your home directory. You can do that with the text editor Vim. To edit `.bashrc`, just type:
+An alias is a short name for a longer command; type `alias` on the HPC to see yours. These are useful to start with:
 
 ```bash
-vim .bashrc
+alias myq='squeue -u $USER'
+alias epinodes='sinfo -p epimodel,CIDMATH -o "%P %D %C"'
+alias lspack='. /projects/epimodel/spack/share/spack/setup-env.sh'
+alias lr='lspack; spack unload -a; spack load r@4.6.1'
 ```
 
-This will open the file in view mode. To edit the file, type `i` to enter interactive mode. Use the cursor to edit the file at the bottom of the file (after any existing code you see in the file).
+`myq` lists your jobs; `epinodes` shows allocated and idle CPUs on our partitions; `lspack` and `lr` load Spack and R without starting R (see [[Using R via Spack on the HPC|Using-R-via-Spack-on-the-HPC]]). Anything you type over and over is a good candidate for an alias.
 
-Continue editing the file as needed. When done editing, hit your escape key, then type `:wq` to save and quit. You can see any changes to your alias file with `cat .bashrc`. 
+Aliases go in `~/.bashrc`, which is read each time you log in. Open it with the `nano` editor:
 
-The next time you log in to the HPC, these will be loaded. You can log out and log in again to check. If loaded correctly, they should should up when you type `alias` (this will show a listing of all the currently defined aliases).
+```bash
+nano ~/.bashrc
+```
+
+Move to the bottom with the arrow keys, paste the alias lines, save with Ctrl+O and Enter, and exit with Ctrl+X. Leave the lines already in the file alone (one of them sets up the SSH key the cluster uses between its own nodes). To use the new aliases right away:
+
+```bash
+source ~/.bashrc
+```
+
+Next: [[HPC Rules, Storage, and Getting Help|HPC-Rules-Storage-and-Getting-Help]].

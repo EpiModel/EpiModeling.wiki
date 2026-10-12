@@ -1,47 +1,43 @@
-### Rtools and R Package Compilation
+Who this is for: lab members working on a Windows computer. Before you start: [[Setting Up Your Computer|Setting-Up-Your-Computer]].
 
-Compiling R packages (those that include any lower-level code like C/C++) requires installation of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows. The version of Rtools is specific to the version of R, so if you have a new version of R installed, also install a version of Rtools. To check that you can compile R packages correctly, try running:
+Most of the lab works on Macs, and these tips have not all been tested on a Windows computer. If something here does not work as written, post the command and the error in `#coding-help` on the lab Slack so we can fix this page.
+
+## Rtools and R Package Compilation
+
+Installing R packages from source (any package that includes C or C++ code, which includes our GitHub packages and many packages that `renv` restores) requires [Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows. The Rtools version must match your R version: as of October 2026, Rtools45 covers R 4.5 and R 4.6. When you install a new minor version of R, check whether it needs a new Rtools. To check that you can compile R packages, run:
 
 ```r
 install.packages("ergm", type = "source")
 ```
 
-If that installs without error, you should be good to go. 
+If that installs without error, you are set.
 
+## SSH in the RStudio terminal
 
-### AskPass error with SSH
+If `ssh` fails with `ssh_askpass: posix_spawnp: No such file or directory`, clear the `DISPLAY` variable in that terminal and try again. The command depends on your terminal's shell:
 
-If you receive the following error,*`ssh_askpass: posix_spawnp: No such file or directory`*, run the following line in your terminal:
+- Command Prompt: `set DISPLAY=`
+- PowerShell: `Remove-Item Env:DISPLAY -ErrorAction SilentlyContinue`
+- Git Bash: `unset DISPLAY`
 
-```sh
-set DISPLAY=
+The error only happens when `ssh` needs to ask for a password, so it usually goes away once your SSH key is set up (see [[Setting Up Your HPC Environment|Setting-up-your-HPC-environment#connecting-to-the-hpc-with-an-ssh-key]]). You choose the shell for new RStudio terminals under Tools > Global Options > Terminal > "New terminals open with"; the HPC pages use PowerShell.
+
+## Line endings in scripts
+
+Windows ends lines in text files with `\r\n`, Linux with `\n`. `sbatch` refuses scripts with Windows line endings (`Batch script contains DOS line breaks`). Set RStudio to save with Linux line endings: Tools > Global Options > Code > Saving > Line ending conversion: Posix (LF). To fix a file already on the HPC, run `dos2unix <file>` there.
+
+## Show file extensions
+
+By default, File Explorer hides file extensions, so a file you save as `config` may really be `config.txt`, and programs that look for `config` will not find it. Turn extensions on: in Windows 11, View > Show > File name extensions; in Windows 10, tick "File name extensions" on the View tab.
+
+## Paths on Windows
+
+Windows paths use backslashes (`C:\Users\<you>\project1`), while paths on the HPC always use forward slashes. In a command that copies files to the HPC, each side keeps its own style, for example from PowerShell:
+
+```powershell
+scp -r workflows\interventions sph:/projects/epimodel/<netid>/<Project>/workflows/
 ```
 
-So to connect to an HPC you would do:
+## Where `~` points on Windows
 
-```sh
-set DISPLAY=
-ssh <username>@<hpc.url.com>
-```
-### Sending files from your computer to and HPC with SCP
-
-Windows and UNIX systems use different convention for writing file path. So to send the directory `worfklows/networks_estimation/` from your computer to a project located in `~/projects/EpiModelHIV-Template/` on the HPC you do:
-
-```sh
-set DISPLAY=
-scp -r workflows\networks_estimation <user>@<hpc.url.com>:projects/EpiModelHIV-Template/workflows/
-```
-
-Note that its `workflows\networks_estimation`. Windows uses back-slashes for directories and UNIX uses forward-slashes. 
-
-### Show file extensions 
-
-By default, the windows file browser hides the file extension. This can lead to non functioning files as windows will often add ".txt" invisibly by default.
-
-In "View" tick the "File name extensions" option (in the show / hide section on the right)
-
-### The `~` path on Windows
-
-On UNIX systems, `~` represent the home directory of a user (usually `/home/<username>/`). If used in R on Windows, it points to "C:\Users\<username>\My Documents\". 
-
-So `~/GitHub/EpiModelHIV-p` is understood by R as `C:\Users\<username>\My Documents\GitHub\EpiModelHIV-p`
+In R on Windows, `~` is your Documents folder (`C:\Users\<you>\Documents`), so `~/GitHub/EpiModelHIV-p` means `C:\Users\<you>\Documents\GitHub\EpiModelHIV-p`, and `usethis::edit_r_environ()` edits `Documents\.Renviron`. In PowerShell, `~` is `C:\Users\<you>`. Keep this in mind when a command refers to `~/.Renviron` or `~/.ssh`: the SSH files live in `C:\Users\<you>\.ssh`, not in Documents.

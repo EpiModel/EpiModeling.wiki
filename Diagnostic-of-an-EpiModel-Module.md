@@ -1,159 +1,83 @@
-## Introduction
+Who this is for: model developers working on EpiModelHIV modules. Before you start: [[Writing and Debugging EpiModel Code|Writing-and-Debugging-EpiModel-Code]].
 
-In this tutorial we explore an easy way to diagnose an EpiModel module. We assume that the module does not crash but produces weird results that we want to inspect directly. If the module is crashing the model, use `options(error = recover)` to enter debug mode when the crash happens.
+Use this approach when a module does not crash but produces results that look wrong, and you want to inspect the simulation exactly as it is just before that module runs. If the model crashes, use `options(error = recover)` instead; see [[Writing and Debugging EpiModel Code|Writing-and-Debugging-EpiModel-Code]].
 
-For this tutorial, we will use an `EpiModelHIV` model and we will debug the `position` module.
+The example uses EpiModelHIV and the `position` module, in a project built from the [EpiModelHIV-Template](https://github.com/EpiModel/EpiModelHIV-Template) with the local network estimates from chapter A in `data/run/estimates/`. Start from a fresh R session in the project repo.
 
-## Setup
-
-First we load the libraries as usual and define the `param` and `init` object.
+## 1. Run a short simulation and keep the raw `dat` object
 
 ```r
-library("EpiModelHIV")
-# pkgload::load_all("../EpiModelHIV-p.git/DoxyPEP")
+load_local_EpiModelHIV()   # or library(EpiModelHIV)
 
-epistats <- readRDS("data/intermediate/estimates/epistats-local.rds")
-netstats <- readRDS("data/intermediate/estimates/netstats-local.rds")
-est      <- readRDS("data/intermediate/estimates/netest-local.rds")
+source("R/shared_variables.R", local = TRUE)
+source("R/B-model_dev/z-context.R", local = TRUE)
+source("R/netsim_settings.R", local = TRUE)   # creates param and init
+est <- readRDS(path_to_est)
 
-param <- param.net(
-  data.frame.params   = read.csv("data/input/params.csv"),
-  netstats            = netstats,
-  epistats            = epistats
+control <- control_msm(
+  nsteps     = 52,
+  ncores     = 1,
+  raw.output = TRUE
 )
 
-init <- init_msm(
-  prev.ugc = 0.1,
-  prev.rct = 0.1,
-  prev.rgc = 0.1,
-  prev.uct = 0.1
-)
-```
-
-The main difference occurs in `control`, where we set the argument `raw.output` to `TRUE`.
-
-```r
-  control <- control_msm(
-    nsteps              = 100,
-    nsims               = 1,
-    ncores              = 1,
-    cumulative.edgelist = TRUE,
-    truncate.el.cuml    = 0,
-    verbose             = TRUE,
-    raw.output          = TRUE ### NEW ###
-  )
-```
-
-This prevents `netsim` from post processing the simulation at the end of the run. Leaving us with a list of raw `dat` objects. These are the object used internally by the modules.
-
-## Running the simulation
-
-The simulation is ran as usual with a call to `netsim`. However, here we save the result as `dat_list` for clarity and create a `dat` object by getting the first element of `dat_list`.
-
-```r
 dat_list <- netsim(est, param, init, control)
 dat <- dat_list[[1]]
+saveRDS(dat, "data/run/dat-debug.rds")
 ```
 
-At this point, `dat` is exactly the same thing as the `dat` object on the last step of the `netsim` simulation. We save it in order to bypass these steps next time.
+With `raw.output = TRUE`, `netsim()` skips its usual post-processing and returns a list with one raw `dat` object per simulation. `dat` is the object that every module receives and returns; here it is in its state at the end of the last time step. Saving it lets you come back to exactly this state later without rerunning the simulation. (`data/run/` is not tracked by git in the Template.)
+
+## 2. Reload, and optionally run a few more steps
 
 ```r
-saveRDS(dat, "dat.rds")
+dat <- readRDS("data/run/dat-debug.rds")
+dat <- set_control(dat, "nsteps", get_control(dat, "nsteps") + 100)
+dat <- EpiModel:::netsim_run_nsteps(dat, nsteps = 10, s = 1)
 ```
 
-## Getting ready to debug
+`netsim_run_nsteps()` is an internal EpiModel function (hence the three colons). It runs every module for the given number of steps and returns the updated `dat`, so assign the result. Raising `nsteps` first leaves room for the extra steps. Because the model is stochastic, each call produces a different state, which helps when a problem shows up only now and then.
 
-First, we load `dat` from the saved file and allow the simulation to run for longer. To do so we add `100` to the `dat$control$nsteps`.
+You can keep a copy in memory with `dat_saved <- dat` and go back to it with `dat <- dat_saved`. If your model uses `record_attr_history()` or `record_raw_object()`, reload the `.rds` file instead, because those records are shared between copies.
 
-```r
-dat <- readRDS("dat.rds")
-dat$control$nsteps <- dat$control$nsteps + 100
-```
-
-Then we run a few more steps of simulation on `dat` using the `EpiModel` internal function `netsim_run_nsteps`. Notice that we use `:::` and not `::` here. This allow us to access unexported functions.
+## 3. Run the modules that come before the one you are debugging
 
 ```r
-EpiModel:::netsim_run_nsteps(dat, 30, 1)
-```
+dat <- increment_timestep(dat)
+at <- get_current_timestep(dat)
 
-This stage is meant to generate a different state of `dat` each time. Very useful when debugging a stochastic error.
+modules <- dat[["_modules_list"]]
+names(modules)
+#>  [1] "aging.FUN"        "departure.FUN"    "arrival.FUN"      "resim_nets.FUN"
+#>  [5] "summary_nets.FUN" "acts.FUN"         "condoms.FUN"      "position.FUN"
+#>  [9] "prep.FUN"         "hivtest.FUN"      "hivtx.FUN"        "hivprogress.FUN"
+#> [13] "hivvl.FUN"        "hivtrans.FUN"     "sti.FUN"          "prev.FUN"
+#> [17] "cleanup.FUN"
 
-*Note: we cannot simply save the state of `dat` with `dat_sav <- dat` and then restore it with `dat <- dat_sav`. That's because it contains C object that will be altered. Reloading the "dat.rds" file resets it correctly though.*
-
-## Running the simulation up to the module to debug
-
-Now we will want to put our `dat` object exactly in the state it would be before entering the module we want to debug.
-
-First, we set the `at` time object to it's correct value.
-
-```r
-at <- get_current_timestep(dat) + 1
-```
-
-Now we check how many modules needs to be run before we reach the module to debug. The `_modules_list` elements to `dat` contains a named list of modules.
-
-```r
-names(dat[["_modules_list"]])
-#>
-#>  [1] "aging.FUN"        "departure.FUN"    "arrival.FUN"
-#>  [4] "partident.FUN"    "hivtest.FUN"      "hivtx.FUN"
-#>  [7] "hivprogress.FUN"  "hivvl.FUN"        "resim_nets.FUN"
-#> [10] "summary_nets.FUN" "acts.FUN"         "condoms.FUN"
-#> [13] "position.FUN"     "prep.FUN"         "hivtrans.FUN"
-#> [15] "stitrans.FUN"     "stirecov.FUN"     "stiscreen.FUN"
-#> [18] "stitx.FUN"        "prev.FUN"         "cleanup.FUN"
-```
-
-Here we see that `position.FUN`, our module of interest is the 13th. Therefore, we need to run all modules from 1 to 12.
-
-```r
-for (mod in dat[["_modules_list"]][1:12]) {
+target <- which(names(modules) == "position.FUN")
+for (mod in modules[seq_len(target - 1)]) {
   dat <- mod(dat, at)
 }
 ```
 
-*Note: applying each module sequentially to `dat` is actually what `netsim` does at each timestep.*
+This is what `netsim()` does at every time step: advance the clock, then pass `dat` through each module in order. Advancing the clock first matters, because some modules read the time step with `get_current_timestep(dat)` rather than from `at`. Selecting the target by name keeps the code correct when modules are added or reordered. (Before the modules, `netsim()` also applies any parameter updaters and end-horizon rules; if your model uses them, run `netsim_run_nsteps()` up to the step of interest instead.)
 
-## Debugging the position module
+## 4. Run the module one line at a time
 
-At this point, `dat` is in the state it should before entering the 13th module (`postion.FUN`).
-
-Now we simply paste the module's code and run it interactively, inspecting each step as we need to find our error.
+`dat` is now exactly what `position_msm()` will receive. Either step through the real function:
 
 ```r
-# position_msm <- function(dat, at) {
-  al <- dat[["temp"]][["al"]]
-  if (nrow(al) == 0) {
-    return(dat)
-  }
-
-  # Attributes
-  role.class <- get_attr(dat, "role.class")
-  ins.quot   <- get_attr(dat, "ins.quot")
-
-  # Parameters
-
-  ## Process
-  p1.role.class <- role.class[al[, "p1"]]
-  p2.role.class <- role.class[al[, "p2"]]
-
-  ins <- rep(NA, length(p1.role.class))
-  ins[which(p1.role.class == 0)] <- 1
-  ins[which(p1.role.class == 1)] <- 0
-  ins[which(p2.role.class == 0)] <- 0
-  ins[which(p2.role.class == 1)] <- 1
-
-  # Versatile MSM
-  vv <- which(p1.role.class == 2 & p2.role.class == 2)
-  p1.ins.prob <- ins.quot[al[, 1][vv]] /
-                 (ins.quot[al[, 1][vv]] + ins.quot[al[, 2][vv]])
-  p1.ins <- runif(length(vv)) < p1.ins.prob
-  ins[vv[p1.ins]] <- 1
-  ins[vv[!p1.ins]] <- 0
-
-  ## Output
-  dat[["temp"]][["al"]] <- cbind(al, ins)
-
-  return(dat)
-# }
+debugonce(position_msm)
+dat <- position_msm(dat, at)
 ```
+
+or open `R/mod.position.R` in your EpiModelHIV-p clone and run the body of the function one line at a time from the project's console (select the lines and press Cmd+Enter), inspecting objects as you go:
+
+```r
+al <- dat[["temp"]][["acts_list"]]
+role.class <- get_attr(dat, "role.class")
+ins.quot   <- get_attr(dat, "ins.quot")
+head(al)
+table(role.class[al$p1], role.class[al$p2])
+```
+
+Running the code from the source file, rather than from a copy on a web page, guarantees that you are looking at the current version of the module. To look at a different random state, go back to step 2.

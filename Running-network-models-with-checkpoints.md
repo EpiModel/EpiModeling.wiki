@@ -1,17 +1,15 @@
-### Checkpointed Models
+Who this is for: anyone running long `netsim()` simulations that could be interrupted. Before you start: [[Running R Batch Jobs with sbatch|Running-R-with-a-batch-job-with-sbatch]], and for project runs, [[Running Project Workflows on the HPC|Running-Project-Workflows-on-the-HPC]].
 
-A checkpointed model is a model that saves it state at regular interval and
-that is able to restart from the last checkpoint. A checkpoint system to
-prevent loosing all computation if the model is interrupted (SIGINT, power
-loss, time limit exceeded on a computation cluster).
+A checkpointed simulation saves its state at regular intervals and can restart from the last save if it is interrupted (for example, a job that is canceled, requeued, or killed at its time limit).
 
-From version 2.3.0 `EpiModel::netsim` offers a checkpoint system which is
-enabled by setting two control arguments to `EpiModel::control.net`:
-- ".checkpoint.steps": a positive number of steps to be run between each save
-- ".checkpoint.dir": the path to a directory to save the checkpoints
+Since EpiModel 2.3.0, `netsim()` has a built-in checkpoint system. Turn it on with two arguments to `control.net()` (or `control_msm()`):
+
+- `.checkpoint.steps`: the number of time steps between saves
+- `.checkpoint.dir`: the folder for the checkpoint files
 
 ```r
-# Minimal checkpoint example with the builtin SI model
+# Minimal checkpoint example with the built-in SI model
+library(EpiModel)
 
 nw <- network_initialize(n = 50)
 est <- netest(
@@ -25,7 +23,6 @@ est <- netest(
 param <- param.net(inf.prob = 0.3, act.rate = 0.5)
 init <- init.net(i.num = 10)
 
-# the checkpoint arguments are set here
 control <- control.net(
   type = "SI", nsims = 3, nsteps = 1000, ncores = 2, verbose = FALSE,
   .checkpoint.dir = "cp_tmp", .checkpoint.steps = 100
@@ -34,58 +31,32 @@ control <- control.net(
 mod <- netsim(est, param, init, control)
 ```
 
-On the above example, we ask `EpiModel::netsim` to save the state of each
-simulation every 100 steps. The checkpoint files (RDS files) are saved in the
-"cp_tmp" folder. This folder will be created by `EpiModel::netsim` if it does
-not exist.
+Each simulation is saved as `cp_tmp/<simulation number>.rds` at step 1 and then every 100 steps. If the run is interrupted, run the same code again with the same settings: `netsim()` finds the files and prints, for example, `Simulation 1 - Restarting from step 701`. Simulations that had already finished are not rerun. A resumed simulation is statistically valid but not identical to an uninterrupted run with the same seed, because the random number stream restarts.
 
-To restart from the checkpoints (i.e. if the code was interrupted), one simply
-needs to re-run the above code. Because the "cp_tmp" folder now contains
-the checkpoint files, `EpiModel::netsim` will load them and restart from there.
+**Use a dedicated folder.** When all simulations finish, `netsim()` deletes the whole `.checkpoint.dir` folder and everything in it. Never point it at a folder that holds other files (such as `data/run/`). Set `.checkpoint.keep = TRUE` to keep the files, for example to inspect them while debugging.
 
-By default, if `EpiModel::netsim` reaches the end of all simulations, the
-checkpoint directory and its content is removed before returning the "netsim"
-object. The ".checkpoint.keep" argument to `EpiModel::control.net` can be set to
-TRUE to prevent this removal. This can be useful to inspect the raw simulation
-objects for debugging purposes.
+By default checkpoints are written with `saveRDS(compress = TRUE)`, which is gzip. Set `.checkpoint.compress` to another `saveRDS()` value (for example `"xz"` or `FALSE`) to change this.
 
-Finally, a ".checkpoint.compress" argument can be set to overwrite the
-"compress" argument in `saveRDS` used to save the checkpointed simulations. The
-current default for `saveRDS` is "gunzip" (gz) that provides a fast compression
-that usually works well on network simulation objects.
+## Checkpoints on the HPC
 
-### Checkpointing Models on an HPC with SLURM
-
-When working with SLURM, the checkpointing system can be used as when [working
-interactively with
-`srun`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-interactively-with-srun).
-When [running R with a batch job with `sbatch`](https://github.com/EpiModel/EmoryHPC/wiki/Running-R-with-a-batch-job-with-sbatch),
-the "sim.R" file must add the following lines just before the call to `EpiModel::netsim`:
+In a plain `sbatch` array job, give each array task its own checkpoint folder before calling `netsim()`:
 
 ```r
-# definition of `est1`, `param`, `init`, `control`
-# ...
-#
-
 if (!is.null(control[[".checkpoint.dir"]])) {
   batch_num <- Sys.getenv("SLURM_ARRAY_TASK_ID")
   control[[".checkpoint.dir"]] <- paste0(
-    control[[".checkpoint.dir"]], "/batch_", batch_num, ""
+    control[[".checkpoint.dir"]], "/batch_", batch_num
   )
 }
-
-mod1 <- netsim(est1, param, init, control)
+mod <- netsim(est, param, init, control)
 ```
 
-This snippet gets the job array number defined by the `--array=1-2`) argument
-to `sbatch` and use it to append "/batch_1" and "/batch_2" to
-`control[[".checkpoint.dir"]]` in order to create a unique checkpoint
-sub-directory for each job in the array.
+With `--array=1-2` this uses `cp_tmp/batch_1` and `cp_tmp/batch_2`. If the job is canceled, resubmitting the same script resumes each task from its last save.
 
-When working with `EpiModelHPC::step_tmpl_netsim_scenarios` as shown in
-[EpiModelHPC Vignette about
-`slurmworkflow`](https://github.com/EpiModel/EpiModelHPC/blob/effe9ade6c4ea1ac57476fa17354e17369a1010e/vignettes/epimodelhiv-slurmworkflow.Rmd#L415),
-no additional step is required. Just setting ".checkpoint.dir" and
-".checkpoint.steps" is enough, the `EpiModelHPC::step_tmpl_netsim_scenarios`
-function takes care of creating unique subdirectories for each job in the
-array.
+With [`EpiModelHPC::step_tmpl_netsim_scenarios()`](https://epimodel.github.io/EpiModelHPC/reference/step_tmpl_netsim_scenarios.html) you only set `.checkpoint.dir` and `.checkpoint.steps`; the step creates one subfolder per scenario and batch (`sim__<scenario>__<batch>`).
+
+When does this help on our cluster? `slurmworkflow` does not resubmit a failed or timed-out task, so checkpoints pay off when a task is requeued (the `CIDMATH` partition can preempt and requeue jobs) or when you resubmit a task yourself. Note that Slurm here lets a job run up to 10 minutes past its time limit before killing it.
+
+## Checkpoints are not restart points
+
+Our project templates also use restart points: the saved end state of a calibrated burn-in, created with `EpiModel::make_restart_point()` and used by later runs through `initialize.FUN = reinit_msm` (see `R/C-calibration/README.md` in the [EpiModelHIV-Template](https://github.com/EpiModel/EpiModelHIV-Template/blob/HEAD/R/C-calibration/README.md)). Restart points are permanent inputs to later runs; the runs that create them need `save.run = TRUE`, while scenario campaigns use `save.run = FALSE`. Checkpoints are temporary crash protection inside a single `netsim()` call and disappear when it finishes.
