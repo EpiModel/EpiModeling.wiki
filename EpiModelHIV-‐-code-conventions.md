@@ -75,7 +75,7 @@ To confirm that no attribute changes type during a run, run a short simulation w
 
 ## Epi trackers
 
-Name trackers in `lower.dot.case`, following the attribute they summarize. Counts of people in a state use the attribute name (`hiv.dx`), counts of new events in the current time step end in `.incid` (`hiv.dx.incid`, `syph.incid`), and race-stratified versions add `.B`, `.H`, or `.W` (`hiv.dx.B`). `set_epi()` stores one number per time step, so summarize before you store it (`length(dx_ids)`, `sum(...)`, `mean(...)`). Some older trackers (`nNew`, `elig_indexes`) predate these rules; do not copy them.
+Name trackers in `lower.dot.case`, following the attribute they summarize. Counts of people in a state use the attribute name (`hiv.dx`), counts of new events in the current time step end in `.incid` (`hiv.dx.incid`, `syph.incid`), and race-stratified versions add `.B`, `.H`, or `.W` (`hiv.dx.B`). `set_epi()` stores one number per time step, so summarize before you store it (`length(dx_ids)`, `sum(...)`, `mean(...)`). Write it as `set_epi(dat, name, value, at = at)`, with `at` by name, which works on EpiModel 2.6.x and 2.7.0. Some older trackers (`nNew`, `elig_indexes`) predate these rules; do not copy them.
 
 ## Module structure
 
@@ -112,8 +112,8 @@ xyz_testing_msm <- function(dat, at) {
   dat <- set_attr(dat, "xyz.dx.last", at, posit_ids = dx_ids)
 
   # Epi trackers
-  dat <- set_epi(dat, "xyz.test.n", at, length(tested_ids))
-  dat <- set_epi(dat, "xyz.dx.incid", at, length(dx_ids))
+  dat <- set_epi(dat, "xyz.test.n", length(tested_ids), at = at)
+  dat <- set_epi(dat, "xyz.dx.incid", length(dx_ids), at = at)
 
   return(dat)
 }

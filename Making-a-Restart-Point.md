@@ -61,6 +61,7 @@ A restart point carries the state of the model that produced it. Make a new one,
 - **You add attributes.** On a restart, EpiModel restores each node's attributes from the saved run without consulting `get_default_attrs()`. The restarted nodes lack any attribute added since, so a run either stops when a module asks for it or carries `NA` for those nodes.
 - **Calibrated or other parameters that shape the burn-in change.** The saved population and epidemic reflect the old values.
 - **The engine changes the burn-in dynamics**, for example a new or reworked module.
+- **You move to a new EpiModel minor version.** Starting with 2.7.0, `netsim()` will not restart from an object saved under a different major or minor version (a 2.6.x restart point on 2.7.0, for example), so remake the restart point after the upgrade. An old one stops the run with "EpiModel is version v2.7.0 but the restart object comes from version v(<2.7)".
 
 When a model change adds attributes and also needs recalibration, the order is: make a restart point with the new model (so the calibration simulations have the new attributes), recalibrate, put the calibrated values in your overrides, and make the final restart point again. The scenarios run against that last one.
 
@@ -68,6 +69,6 @@ When a model change adds attributes and also needs recalibration, the order is: 
 
 Build `param` from your parameter files, as `R/netsim_settings.R` does, never from the restart point (`readRDS(path_to_restart)$param`). A restart point made before a parameter change carries the old values, and a run built from them is the old model with no error anywhere.
 
-Starting with EpiModel 2.7.0 (the development version on GitHub as of October 2026), `netsim()` takes the parameters of a restarted run only from its `param` argument, which must hold all of the model's parameters. Parameters that an initialization module adds with `set_param()` are not carried over. EpiModelHIV 3.3.3 and later handle the one such parameter, `time.unit`, in `reinit_msm()`; if you write your own initialization or reinitialization module, set any such parameters again there.
+Starting with EpiModel 2.7.0 (released October 16, 2026), `netsim()` takes the parameters of a restarted run only from its `param` argument, which must hold all of the model's parameters. Parameters that an initialization module adds with `set_param()` are not carried over. EpiModelHIV 3.3.3 and later handle the one such parameter, `time.unit`, in `reinit_msm()`; if you write your own initialization or reinitialization module, set any such parameters again there.
 
 Next: [[Programmatically Defining Scenarios|Programmatically-Defining-Scenarios]].

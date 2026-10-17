@@ -60,7 +60,8 @@ If something fails:
 - renv reports a GitHub download error (for example `error code 56`) or "GitHub authentication credentials are not available": R cannot see your token inside the project. Check the `GITHUB_PAT` line in the project `.Renviron` and restart R. A 401 or 404 error mentioning `ARTnetData` can also mean you do not have access to it yet.
 - A package fails to compile: install the build tools listed under "Before you start".
 - `renv::init()` stops partway: it rolls back what it installed and leaves the project half set up. Fix the cause, restart R, and run `renv::init()` again, choosing option 1. Do not run `renv::restore()` on its own in that state; because the project is not active yet, it installs packages into your personal R library instead of the project.
-- `control_msm()` stops with "`edges.correct.attr` needs a version of EpiModel carrying the tie-eligible edges correction": the project's lockfile has an older EpiModel than the current EpiModelHIV branch needs (this happens in projects created from the Template before October 2026). Run `renv::install("EpiModel")` to get the current CRAN release, then `renv::snapshot()`, and restart R.
+- `control_msm()` stops with "`edges.correct.attr` needs a version of EpiModel carrying the tie-eligible edges correction": the project's lockfile has an older EpiModel than the current EpiModelHIV branch needs (this happens in projects created from the Template before October 2026). Run `renv::install("EpiModel")` to get the current CRAN release, then `renv::snapshot()`, and restart R. The current release, EpiModel 2.7.0, needs EpiModelHIV 3.3.4 or later, so if your EpiModelHIV branch is older, update it from the default branch (see [Ongoing work](#ongoing-work)) and reinstall it with step 2 of `R/00-setup.R`.
+- A module stops with "`set_epi()` got unexpected arguments. Its signature changed in EpiModel 2.7.0": the project has EpiModel 2.7.0 but an EpiModelHIV older than 3.3.4, or a module of your own still uses the old `set_epi(dat, name, at, value)` order. Update your EpiModelHIV branch from the default branch and reinstall it with step 2 of `R/00-setup.R`, and write your own calls as `set_epi(dat, name, value, at = at)`.
 
 ## 4. Set up the software repo
 
@@ -85,10 +86,10 @@ In this exercise you add a summary statistic, the mean age of the population, to
 
    ```r
    # Summary statistics
-   dat <- set_epi(dat, "meanAge", at, mean(age))
+   dat <- set_epi(dat, "meanAge", mean(age), at = at)
    ```
 
-   Save the file.
+   Pass `at` by name, as the other modules do. This form works on EpiModel 2.6.x and 2.7.0; the older positional `set_epi(dat, "meanAge", at, mean(age))` stops with an error on 2.7.0. Save the file.
 2. In the project repo, restart R and open `R/B-model_dev/2-debug_modules.R`. Run it from the top through the first `sim <- netsim(est, param, init, control)` line. `load_local_EpiModelHIV()` loads EpiModelHIV from your clone with `pkgload::load_all()`, so your edit is used without reinstalling the package. Keep `ncores = 1`: parallel workers load the installed package, not your local copy.
 3. Look at the new statistic:
 
